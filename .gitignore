@@ -1,0 +1,68 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Gmail/API credentials and local runtime state
+credentials.json
+token.json
+*.token.json
+secrets/
+runtime/
+.runtime/
+*.log
+
+# Local scratch and generated caches
+work/
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+.claudian/
+
+# Rebuildable local projections
+*.db
+*.sqlite
+*.sqlite3
+
+# Personal vault data: public starter code/config must not publish user records
+applications/
+assessments/
+companies/
+experiences/
+jobs/
+profile/
+resumes/
+watches/
+
+# Generated application exports
+**/exports/
+
+# Obsidian machine-local UI state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+
+# Keep only the four plugin configurations required by the starter UI.
+.obsidian/plugins/*
+!.obsidian/plugins/obsidian-meta-bind-plugin/
+.obsidian/plugins/obsidian-meta-bind-plugin/*
+!.obsidian/plugins/obsidian-meta-bind-plugin/data.json
+!.obsidian/plugins/obsidian-shellcommands/
+.obsidian/plugins/obsidian-shellcommands/*
+!.obsidian/plugins/obsidian-shellcommands/data.json
+!.obsidian/plugins/note-toolbar/
+.obsidian/plugins/note-toolbar/*
+!.obsidian/plugins/note-toolbar/data.json
+!.obsidian/plugins/templater-obsidian/
+.obsidian/plugins/templater-obsidian/*
+!.obsidian/plugins/templater-obsidian/data.json
+.obsidian/themes/
+
+# Large optional font bundle; the resume stylesheet has system-font fallbacks.
+.obsidian/snippets/lapiscv-fonts.css
+
+# Legacy/private design artifacts not required by the public starter.
+bases/Career Charts.base
+bases/Evidence.base
+design-qa.md

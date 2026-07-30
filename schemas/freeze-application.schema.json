@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "application_ref": {
+      "title": "Application Ref",
+      "type": "string"
+    },
+    "resume_pdf": {
+      "title": "Resume Pdf",
+      "type": "string"
+    },
+    "cover_letter_pdf": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cover Letter Pdf"
+    },
+    "frozen_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Frozen At"
+    }
+  },
+  "required": [
+    "application_ref",
+    "resume_pdf"
+  ],
+  "title": "FreezeApplicationInput",
+  "type": "object"
+}

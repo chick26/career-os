@@ -1,0 +1,192 @@
+filters:
+  and:
+    - type == "job-posting"
+formulas:
+  职位: file.asLink(title)
+  状态: if(decision_status == "review", "Review", if(decision_status == "shortlisted", "Shortlisted", if(decision_status == "skipped", "Skipped", if(decision_status == "expired", "Expired", decision_status))))
+  证据: if(evidence_level == "alert-only", "Alert only", if(evidence_level == "jd-snapshot", "JD snapshot", if(evidence_level == "page-reverified", "Reverified", evidence_level)))
+  建议: if(recommendation == "apply", "Apply", if(recommendation == "review", "Review", if(recommendation == "skip", "Skip", recommendation)))
+  行动: if(evidence_level == "alert-only", "补完整 JD", if(recommendation == "apply", "准备申请", "决定去留"))
+  更新: file.mtime.relative()
+properties:
+  file.name:
+    displayName: Job
+  title:
+    displayName: Title
+  company:
+    displayName: Company
+  location:
+    displayName: Location
+  source_platform:
+    displayName: Source
+  discovered_at:
+    displayName: Discovered
+  canonical_url:
+    displayName: Public URL
+  decision_status:
+    displayName: Decision
+  qualification_fit:
+    displayName: Qualification
+  opportunity_fit:
+    displayName: Opportunity
+  location_match:
+    displayName: Location match
+  evidence_level:
+    displayName: Raw evidence
+  recommendation:
+    displayName: Raw recommendation
+  formula.职位:
+    displayName: 职位
+  formula.状态:
+    displayName: State
+  formula.证据:
+    displayName: Evidence
+  formula.建议:
+    displayName: Recommendation
+  formula.行动:
+    displayName: 下一步
+  formula.更新:
+    displayName: Updated
+views:
+  - type: table
+    name: 今日处理
+    filters:
+      and:
+        - decision_status == "review"
+    order:
+      - formula.职位
+      - company
+      - formula.行动
+    sort:
+      - property: recommendation
+        direction: ASC
+      - property: discovered_at
+        direction: DESC
+    columnSize:
+      formula.职位: 260
+      company: 220
+      formula.行动: 110
+  - type: table
+    name: 可准备申请
+    filters:
+      and:
+        - decision_status != "skipped"
+        - decision_status != "expired"
+        - evidence_level != "alert-only"
+    order:
+      - formula.职位
+      - company
+      - location
+      - formula.建议
+      - formula.证据
+      - discovered_at
+    sort:
+      - property: recommendation
+        direction: ASC
+      - property: discovered_at
+        direction: DESC
+    columnSize:
+      formula.职位: 300
+      company: 240
+      location: 170
+      formula.建议: 140
+      formula.证据: 130
+      discovered_at: 150
+  - type: table
+    name: 值得关注
+    filters:
+      or:
+        - recommendation == "apply"
+        - decision_status == "shortlisted"
+    order:
+      - formula.职位
+      - company
+      - location
+    sort:
+      - property: discovered_at
+        direction: DESC
+    columnSize:
+      formula.职位: 300
+      company: 220
+      location: 160
+  - type: table
+    name: Review
+    filters:
+      and:
+        - decision_status == "review"
+    order:
+      - formula.职位
+      - company
+      - location
+      - formula.证据
+      - formula.建议
+      - discovered_at
+      - formula.更新
+    sort:
+      - property: discovered_at
+        direction: DESC
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      formula.职位: 300
+      company: 240
+      location: 160
+      formula.证据: 130
+      formula.建议: 140
+      discovered_at: 170
+      formula.更新: 120
+  - type: table
+    name: Shortlist
+    filters:
+      and:
+        - decision_status == "shortlisted"
+    order:
+      - formula.职位
+      - formula.状态
+      - formula.证据
+      - company
+      - location
+      - formula.建议
+      - qualification_fit
+      - opportunity_fit
+      - canonical_url
+      - formula.更新
+    sort:
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      formula.职位: 300
+      formula.状态: 130
+      formula.证据: 130
+      company: 220
+      location: 160
+      formula.建议: 140
+      canonical_url: 260
+      formula.更新: 120
+  - type: table
+    name: All
+    order:
+      - formula.职位
+      - formula.状态
+      - formula.证据
+      - company
+      - location
+      - source_platform
+      - discovered_at
+      - canonical_url
+      - formula.更新
+    sort:
+      - property: discovered_at
+        direction: DESC
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      formula.职位: 300
+      formula.状态: 130
+      formula.证据: 130
+      company: 220
+      location: 160
+      source_platform: 120
+      discovered_at: 170
+      canonical_url: 260
+      formula.更新: 120

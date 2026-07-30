@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "AssessmentRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement": {
+          "title": "Requirement",
+          "type": "string"
+        },
+        "experience_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Experience Refs",
+          "type": "array"
+        },
+        "judgment": {
+          "enum": [
+            "match",
+            "partial",
+            "gap",
+            "unknown"
+          ],
+          "title": "Judgment",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement",
+        "judgment",
+        "rationale"
+      ],
+      "title": "AssessmentRequirement",
+      "type": "object"
+    },
+    "Fit": {
+      "enum": [
+        "strong",
+        "moderate",
+        "weak",
+        "unknown"
+      ],
+      "title": "Fit",
+      "type": "string"
+    },
+    "Recommendation": {
+      "enum": [
+        "apply",
+        "review",
+        "skip"
+      ],
+      "title": "Recommendation",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "job_ref": {
+      "title": "Job Ref",
+      "type": "string"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/AssessmentRequirement"
+      },
+      "minItems": 1,
+      "title": "Requirements",
+      "type": "array"
+    },
+    "qualification_fit": {
+      "$ref": "#/$defs/Fit"
+    },
+    "opportunity_fit": {
+      "$ref": "#/$defs/Fit"
+    },
+    "recommendation": {
+      "$ref": "#/$defs/Recommendation"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "risks_and_unknowns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Risks And Unknowns",
+      "type": "array"
+    }
+  },
+  "required": [
+    "job_ref",
+    "requirements",
+    "qualification_fit",
+    "opportunity_fit",
+    "recommendation",
+    "summary"
+  ],
+  "title": "AssessmentInput",
+  "type": "object"
+}

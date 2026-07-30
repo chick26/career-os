@@ -1,0 +1,6 @@
+interface:
+  display_name: "CareerOS 收录职位"
+  short_description: "Safely collect and deduplicate job opportunities"
+  default_prompt: "Use $careeros-ingest to ingest a job lead into CareerOS."
+policy:
+  allow_implicit_invocation: true

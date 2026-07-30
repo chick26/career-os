@@ -1,0 +1,51 @@
+filters:
+  and:
+    - type == "company"
+formulas:
+  关注: 'if(watch_status == "target", "🎯 Target", if(watch_status == "observed", "👁 Observed", "—"))'
+  更新: file.mtime.relative()
+properties:
+  file.name:
+    displayName: Company
+  name:
+    displayName: Name
+  careers_url:
+    displayName: Careers
+  ats_provider:
+    displayName: ATS
+  source_mode:
+    displayName: Source mode
+  formula.关注:
+    displayName: Watch
+  formula.更新:
+    displayName: Updated
+views:
+  - type: table
+    name: Strategic Companies
+    filters:
+      and:
+        - watch_status == "target"
+    order:
+      - file.name
+      - formula.关注
+      - name
+      - careers_url
+      - ats_provider
+      - source_mode
+      - formula.更新
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: All Companies
+    order:
+      - file.name
+      - formula.关注
+      - name
+      - careers_url
+      - ats_provider
+      - source_mode
+      - formula.更新
+    sort:
+      - property: watch_status
+        direction: ASC

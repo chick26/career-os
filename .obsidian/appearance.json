@@ -1,0 +1,10 @@
+{
+  "cssTheme": "",
+  "theme": "obsidian",
+  "showViewHeader": false,
+  "showRibbon": false,
+  "enabledCssSnippets": [
+    "careeros-dashboard",
+    "careeros-lapis-cv"
+  ]
+}

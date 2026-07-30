@@ -1,0 +1,232 @@
+{
+  "settings_version": "0.23.0",
+  "debug": false,
+  "obsidian_command_palette_prefix": "执行：",
+  "preview_variables_in_command_palette": true,
+  "show_autocomplete_menu": false,
+  "working_directory": "",
+  "default_shells": {},
+  "environment_variable_path_augmentations": {},
+  "show_installation_warnings": true,
+  "error_message_duration": 15,
+  "notification_message_duration": 12,
+  "execution_notification_mode": "quick",
+  "output_channel_clipboard_also_outputs_to_notification": false,
+  "output_channel_notification_decorates_output": false,
+  "enable_events": true,
+  "approve_modals_by_pressing_enter_key": true,
+  "command_palette": {
+    "re_execute_last_shell_command": {
+      "enabled": false,
+      "prefix": "重新执行："
+    }
+  },
+  "max_visible_lines_in_shell_command_fields": 6,
+  "shell_commands": [
+    {
+      "id": "careeros-collect-job",
+      "platform_specific_commands": {
+        "default": "/bin/zsh scripts/obsidian/collect-job.sh"
+      },
+      "shells": {},
+      "alias": "CareerOS：收录职位",
+      "icon": "lucide-inbox",
+      "confirm_execution": false,
+      "ignore_error_codes": [],
+      "input_contents": {
+        "stdin": "{{_careeros_job_url}}\n{{_careeros_job_note}}"
+      },
+      "output_handlers": {
+        "stdout": {
+          "handler": "notification",
+          "convert_ansi_code": true
+        },
+        "stderr": {
+          "handler": "notification",
+          "convert_ansi_code": true
+        }
+      },
+      "output_wrappers": {
+        "stdout": null,
+        "stderr": null
+      },
+      "output_channel_order": "stdout-first",
+      "output_handling_mode": "buffered",
+      "execution_notification_mode": "quick",
+      "events": {},
+      "debounce": null,
+      "command_palette_availability": "enabled",
+      "preactions": [
+        {
+          "type": "prompt",
+          "enabled": true,
+          "prompt_id": "careeros-ingest-prompt"
+        }
+      ],
+      "variable_default_values": {}
+    },
+    {
+      "id": "careeros-prepare-application",
+      "platform_specific_commands": {
+        "default": "/bin/zsh scripts/obsidian/prepare-application.sh"
+      },
+      "shells": {},
+      "alias": "CareerOS：准备当前 Job 申请",
+      "icon": "lucide-file-check-2",
+      "confirm_execution": false,
+      "ignore_error_codes": [],
+      "input_contents": {
+        "stdin": "{{file_path:absolute}}\n{{_careeros_cover_mode}}"
+      },
+      "output_handlers": {
+        "stdout": {
+          "handler": "notification",
+          "convert_ansi_code": true
+        },
+        "stderr": {
+          "handler": "notification",
+          "convert_ansi_code": true
+        }
+      },
+      "output_wrappers": {
+        "stdout": null,
+        "stderr": null
+      },
+      "output_channel_order": "stdout-first",
+      "output_handling_mode": "realtime",
+      "execution_notification_mode": "quick",
+      "events": {},
+      "debounce": null,
+      "command_palette_availability": "enabled",
+      "preactions": [
+        {
+          "type": "prompt",
+          "enabled": true,
+          "prompt_id": "careeros-prepare-prompt"
+        }
+      ],
+      "variable_default_values": {}
+    },
+    {
+      "id": "careeros-gmail-weekly-sync",
+      "platform_specific_commands": {
+        "default": "/bin/zsh scripts/automations/gmail-weekly-sync.sh"
+      },
+      "shells": {},
+      "alias": "CareerOS：同步 Gmail 职位提醒",
+      "icon": "mail-search",
+      "confirm_execution": true,
+      "ignore_error_codes": [],
+      "input_contents": {
+        "stdin": null
+      },
+      "output_handlers": {
+        "stdout": {
+          "handler": "notification",
+          "convert_ansi_code": true
+        },
+        "stderr": {
+          "handler": "notification",
+          "convert_ansi_code": true
+        }
+      },
+      "output_wrappers": {
+        "stdout": null,
+        "stderr": null
+      },
+      "output_channel_order": "stdout-first",
+      "output_handling_mode": "buffered",
+      "execution_notification_mode": "quick",
+      "events": {},
+      "debounce": null,
+      "command_palette_availability": "enabled",
+      "preactions": [],
+      "variable_default_values": {}
+    }
+  ],
+  "prompts": [
+    {
+      "id": "careeros-ingest-prompt",
+      "title": "收录职位",
+      "description": "输入一个职位链接。链接和备注会通过 stdin 交给固定脚本，不会拼接进 shell 命令。",
+      "preview_shell_command": false,
+      "fields": [
+        {
+          "type": "single-line-text",
+          "label": "职位 URL",
+          "description": "必填；只接受 http/https。",
+          "default_value": "",
+          "target_variable_id": "careeros-job-url",
+          "required": true
+        },
+        {
+          "type": "multi-line-text",
+          "label": "备注",
+          "description": "可选；备注只作上下文，不自动成为职位事实。",
+          "default_value": "",
+          "target_variable_id": "careeros-job-note",
+          "required": false
+        }
+      ],
+      "execute_button_text": "开始收录"
+    },
+    {
+      "id": "careeros-prepare-prompt",
+      "title": "准备当前 Job 申请",
+      "description": "必须从一个具有完整 JD Snapshot 的 Job Posting 笔记触发。",
+      "preview_shell_command": false,
+      "fields": [
+        {
+          "type": "single-choice",
+          "label": "Cover Letter",
+          "description": "auto 仅在 JD 明确要求时生成。",
+          "default_value": "auto",
+          "target_variable_id": "careeros-cover-mode",
+          "required": true,
+          "choices": [
+            [
+              "auto",
+              "Auto（按 JD）"
+            ],
+            [
+              "yes",
+              "Yes（生成）"
+            ],
+            [
+              "no",
+              "No（不生成）"
+            ]
+          ]
+        }
+      ],
+      "execute_button_text": "准备申请材料"
+    }
+  ],
+  "builtin_variables": {},
+  "custom_variables": [
+    {
+      "id": "careeros-job-url",
+      "name": "careeros_job_url",
+      "description": "CareerOS manual job URL",
+      "default_value": null
+    },
+    {
+      "id": "careeros-job-note",
+      "name": "careeros_job_note",
+      "description": "CareerOS manual intake note",
+      "default_value": null
+    },
+    {
+      "id": "careeros-cover-mode",
+      "name": "careeros_cover_mode",
+      "description": "CareerOS cover letter mode",
+      "default_value": null
+    }
+  ],
+  "custom_variables_notify_changes_via": {
+    "obsidian_uri": false,
+    "output_assignment": false
+  },
+  "custom_shells": [],
+  "output_wrappers": []
+}

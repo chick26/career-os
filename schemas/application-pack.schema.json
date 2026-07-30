@@ -1,0 +1,79 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "job_ref": {
+      "title": "Job Ref",
+      "type": "string"
+    },
+    "application_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Application Id"
+    },
+    "resume_markdown": {
+      "title": "Resume Markdown",
+      "type": "string"
+    },
+    "source_experiences": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Source Experiences",
+      "type": "array"
+    },
+    "cover_letter_mode": {
+      "default": "auto",
+      "enum": [
+        "auto",
+        "yes",
+        "no"
+      ],
+      "title": "Cover Letter Mode",
+      "type": "string"
+    },
+    "jd_requires_cover_letter": {
+      "default": false,
+      "title": "Jd Requires Cover Letter",
+      "type": "boolean"
+    },
+    "cover_letter_markdown": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cover Letter Markdown"
+    },
+    "expected_existing_resume_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Existing Resume Sha256"
+    }
+  },
+  "required": [
+    "job_ref",
+    "resume_markdown",
+    "source_experiences"
+  ],
+  "title": "ApplicationPackInput",
+  "type": "object"
+}
