@@ -4,7 +4,7 @@ CareerOS 是一个以 **Obsidian 为事实工作台、Codex 为执行 Agent** �
 它把职位发现、经历维护、申请材料与进度管理放在同一个可阅读、可编辑的 Markdown
 Vault 中。
 
-![CareerOS Obsidian dashboard with synthetic demo data](docs/assets/careeros-dashboard-demo.jpg)
+![CareerOS Obsidian dashboard with synthetic demo data](assets/careeros-dashboard-demo.jpg)
 
 > 截图使用 `Example Labs`、`Harbour Tech` 等合成演示数据，不包含真实职位、邮箱、
 > 经历、申请或简历信息。演示记录只用于截图，不随仓库分发。
@@ -56,7 +56,7 @@ cd career-os
 | Templater | “新增项目经历”按钮 | 推荐 |
 | Bases Chart Views | 首页申请趋势图 | 推荐 |
 | RealClaudian | 从 Home 按钮打开仓库内 Agent 对话 | 可选；使用独立 Codex 时可省略 |
-| Minimal + Minimal Theme Settings | README 截图中的基础主题 | 可选 |
+| Minimal + Minimal Theme Settings | Dashboard 的基础主题 | 可选 |
 | Style Settings | 调整主题和 Dashboard CSS 参数 | 可选 |
 | Notebook Navigator | 更清晰的 Vault 导航与 Home 入口 | 可选 |
 
@@ -103,14 +103,12 @@ Codex 应以仓库根目录为 workspace。开始工作前让 Agent 读取：
 使用 Gmail 周同步前，还需要为 Codex 连接 Gmail，并建立专用标签
 `CareerOS/JobAlerts`。邮箱访问保持只读。
 
-完整安装说明见 [docs/getting-started.md](docs/getting-started.md)。
-
 ## 首次配置个人资料
 
 公开仓库不会附带任何个人资料。建议先让 Codex 初始化本地来源内容：
 
 ```text
-请阅读 AGENTS.md、CONTEXT.md 和 docs/getting-started.md，
+请阅读 AGENTS.md 和 CONTEXT.md，
 帮我初始化 CareerOS 的求职偏好、Master Resume 入口和第一条 Project Experience。
 所有个人资料只保存在本地，不要修改公开 Starter 的结构文件。
 ```
@@ -160,8 +158,7 @@ JD，也不能直接用于生成最终申请材料。
 一封邮件可以产生零个、一个或多个职位。无法建立最低职位身份的内容进入当周
 Weekly Brief 的 unresolved 项，不会静默丢弃。
 
-在创建 Scheduled Task 前，必须先完整手动运行并验收一次。具体门槛见
-[docs/gmail-weekly-automation.md](docs/gmail-weekly-automation.md)。
+在创建 Scheduled Task 前，必须先完整手动运行并验收一次。
 
 ## 用法二：准备申请
 
@@ -232,7 +229,6 @@ profile/
 resumes/master/
 .codex/skills/
 .obsidian/
-docs/
 templates/
 ```
 
@@ -256,12 +252,3 @@ Job 明细只使用 `todo/` 与 `archive/`；Match Assessment 始终属于对应
 
 应通过 Git 发布本仓库。不要直接压缩一个已经用于真实求职的本地 Vault，因为被 Git
 忽略的私人文件仍可能存在于工作目录中。
-
-## 进一步阅读
-
-- [安装与首次使用](docs/getting-started.md)
-- [产品设计基线](docs/product-design.md)
-- [Prompt-native 技术架构](docs/architecture.md)
-- [领域语言](CONTEXT.md)
-- [Gmail 周同步与 Scheduled Task](docs/gmail-weekly-automation.md)
-- [ADR-0008：Agent 直接拥有工作流](docs/adr/0008-adopt-prompt-native-agent-owned-workflows.md)

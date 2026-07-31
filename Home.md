@@ -144,9 +144,3 @@ for (const metric of metrics) {
 > ```
 >
 > ![[Home.base#Application Funnel]]
-
-> [!dashboard-secondary|step-07]- 资料与维护
-> - [[docs/getting-started|安装与首次使用]]
-> - [[docs/gmail-weekly-automation|Gmail 周同步]]
-> - [[docs/product-design|产品设计基线]]
-> - [[docs/architecture|Prompt-native 技术架构]]
