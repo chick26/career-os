@@ -2,7 +2,7 @@
  * CareerOS scoped port of LapisCV Serif for Obsidian.
  *
  * Upstream: https://github.com/BingyanStudio/LapisCV
- * Revision: c8ff9e0652c02f3aea7f7ac75c011168456d717d
+ * Release: v2.0.1
  * License: MIT
  *
  * The upstream rules are scoped to notes with `cssclasses: [lapis-cv]` so the
@@ -11,14 +11,7 @@
 
 .lapis-cv {
   /* LapisCV custom variables */
-  /*
-   * Obsidian adds this value on top of the PDF export dialog margin.
-   * Keep horizontal margins at zero so the dialog's Default margin matches
-   * the compact Typora/LapisCV export instead of producing a double 28mm
-   * inset. Obsidian's default PDF top margin is nearly zero, so restore only
-   * the vertical breathing room visible in the reference PDF.
-   */
-  --file-margins: 9mm 0 8mm 0;
+  --file-margins: 13mm 18mm 12mm 18mm;
   --text-size: 9.5pt;
   --line-height: 1.8;
   --avatar-width: 24mm;
@@ -26,10 +19,13 @@
   --h2-size: 13pt;
   --h3-size: 11pt;
   --blockquote-size: 9.3pt;
-  --text-font: "Avenir Next", "PingFang SC", "Noto Sans CJK SC", sans-serif;
-  --title-font: "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", serif;
-  --link-font: "SFMono-Regular", "Menlo", monospace;
-  --code-font: "SFMono-Regular", "Menlo", monospace;
+  --text-font: "LapisCV Icon", "SourceHanSansCN", "Source Han Sans SC",
+    "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --title-font: "LapisCV Icon", "SourceHanSerifCN", "Source Han Serif SC",
+    "Songti SC", STSong, Georgia, serif;
+  --link-font: "LapisCV Icon", "JetBrainsMono", "SFMono-Regular", Menlo,
+    Consolas, monospace;
+  --code-font: var(--link-font);
   --color-accent: #4870ad;
   --text-normal: #353a42;
   --link-color: var(--color-accent);
@@ -39,6 +35,7 @@
   --h3-color: var(--text-normal);
   --border-color: #dae3ea;
   --shadow-color: #a7bbc969;
+  --background-primary: #fff;
   --code-background: var(--background-primary);
 
   /* Obsidian variables used by LapisCV */
@@ -68,48 +65,34 @@
   --file-line-width: 224mm;
 }
 
-/*
- * Upstream LapisCV uses these paddings only to simulate paper on screen.
- * Keeping them active during PDF export double-applies the page margins.
- */
-@media screen {
-  .lapis-cv .markdown-preview-sizer,
-  .lapis-cv .cm-sizer {
-    margin: auto;
-    max-width: 224mm;
-    padding: 14mm 20mm 16mm;
-    background: #fff;
-    color: var(--text-normal);
-    box-shadow: 0 0 4mm 0 var(--shadow-color);
-  }
-}
-
-@media print {
-  .lapis-cv .markdown-preview-sizer,
-  .lapis-cv .cm-sizer {
-    margin: 0;
-    max-width: none;
-    padding: 0;
-    box-shadow: none;
-  }
+.lapis-cv .markdown-preview-sizer,
+.lapis-cv .cm-sizer {
+  margin: auto;
+  max-width: 224mm;
+  padding-left: 20mm;
+  padding-right: 20mm;
+  padding-top: 14mm;
+  background: #fff;
+  color: var(--text-normal);
+  box-shadow: 0 0 4mm 0 var(--shadow-color);
 }
 
 /* Text */
 .lapis-cv a,
 .lapis-cv a span {
-  font-family: var(--link-font);
+  font-family: var(--link-font) !important;
 }
 
 .lapis-cv code {
-  font-family: var(--code-font);
-  background-color: transparent;
+  font-family: var(--code-font) !important;
+  background-color: var(--background-primary);
   color: var(--text-normal) !important;
   font-size: var(--text-size);
 }
 
 .lapis-cv p,
 .lapis-cv li {
-  font-family: var(--text-font);
+  font-family: var(--text-font) !important;
   font-size: var(--text-size);
   line-height: var(--line-height);
   color: var(--text-normal);
@@ -119,7 +102,7 @@
 .lapis-cv h1,
 .lapis-cv h2,
 .lapis-cv h3 {
-  font-family: var(--title-font);
+  font-family: var(--title-font) !important;
   font-weight: bold;
 }
 
@@ -244,28 +227,18 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 4mm;
-}
-
-.lapis-cv :is(.entry-title, div[alt="entry-title"]) > :first-child {
-  flex: 1 1 auto;
-}
-
-.lapis-cv :is(.entry-title, div[alt="entry-title"]) > :last-child {
-  flex: 0 0 auto;
-  white-space: nowrap;
 }
 
 .lapis-cv :is(.icon, span[alt="icon"]) {
   color: var(--color-accent);
-  font-family: var(--text-font);
+  font-family: "LapisCV Icon" !important;
 }
 
 /* Optional avatar from the upstream template */
 .lapis-cv :is(.avatar, img[alt="avatar"]) {
   display: block;
   position: relative;
-  top: -25mm;
+  top: 1mm;
   right: 0;
   z-index: 9999;
   float: right;
@@ -276,7 +249,7 @@
   border-radius: 50%;
   border: 0;
   box-shadow: none;
-  margin: 0 1mm 0 3mm;
+  margin: -25mm 0 0 3mm;
 }
 
 .lapis-cv p:has(.avatar, img[alt="avatar"]) {
@@ -346,13 +319,6 @@
   .lapis-cv {
     --background-primary: #fff;
     --text-normal: #353a42;
-  }
-
-  .lapis-cv .markdown-preview-sizer {
-    max-width: none;
-    padding: 0;
-    background: #fff;
-    box-shadow: none;
   }
 
   .lapis-cv :is(h1, h2, h3, h4, h5, h6) {

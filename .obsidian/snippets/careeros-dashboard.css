@@ -214,6 +214,132 @@ body .wide-page.careeros-dashboard {
   display: none;
 }
 
+.careeros-dashboard .callout[data-callout="dashboard-routes"] {
+  margin: 12px 0 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-routes"] > .callout-title {
+  display: none;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-routes"] > .callout-content {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-routes"] > .callout-content > p {
+  display: flex;
+  min-width: 0;
+  min-height: 66px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  margin: 0;
+  padding: 11px 14px 10px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: var(--dashboard-radius);
+  background: var(--dashboard-panel);
+  color: var(--dashboard-muted);
+  font-family: var(--dashboard-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    transform 120ms ease;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-routes"] > .callout-content > p:hover {
+  border-color: var(--dashboard-accent);
+  background: color-mix(in srgb, var(--dashboard-accent), transparent 92%);
+  transform: translateY(-1px);
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-routes"] a.internal-link {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dashboard-heading) !important;
+  font-size: 13px;
+  font-weight: 630;
+  text-decoration: none;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-routes"] a.internal-link:hover {
+  background: transparent;
+  color: var(--dashboard-accent) !important;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-routes"] a.internal-link code {
+  margin-right: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dashboard-accent);
+  font-size: 11px;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-routes"][data-callout-metadata*="compact"] {
+  margin-top: 16px;
+  margin-bottom: 18px;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-routes"][data-callout-metadata*="compact"] > .callout-content {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-routes"][data-callout-metadata*="compact"] > .callout-content > p {
+  min-height: 42px;
+  padding: 8px 12px;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-routes"][data-callout-metadata*="compact"] a.internal-link {
+  font-size: 12px;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-routes"][data-callout-metadata*="route-home"] > .callout-content > p:nth-child(1),
+.careeros-dashboard .callout[data-callout="dashboard-routes"][data-callout-metadata*="route-jobs"] > .callout-content > p:nth-child(2),
+.careeros-dashboard .callout[data-callout="dashboard-routes"][data-callout-metadata*="route-applications"] > .callout-content > p:nth-child(3),
+.careeros-dashboard .callout[data-callout="dashboard-routes"][data-callout-metadata*="route-experiences"] > .callout-content > p:nth-child(4),
+.careeros-dashboard .callout[data-callout="dashboard-routes"][data-callout-metadata*="route-companies"] > .callout-content > p:nth-child(5) {
+  border-color: var(--dashboard-accent);
+  background: color-mix(in srgb, var(--dashboard-accent), transparent 90%);
+  box-shadow: inset 0 -2px 0 var(--dashboard-accent);
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-summary"] {
+  margin: 0 0 16px;
+  padding: 11px 14px;
+  border: 0;
+  border-left: 2px solid var(--dashboard-accent);
+  border-radius: 0 var(--dashboard-radius) var(--dashboard-radius) 0;
+  background: color-mix(in srgb, var(--dashboard-panel), transparent 28%);
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-summary"] > .callout-title {
+  display: none;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-summary"] > .callout-content {
+  color: color-mix(in srgb, var(--text-normal), var(--dashboard-muted) 22%);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-summary"] p {
+  margin: 0;
+}
+
 .careeros-dashboard .callout[data-callout="dashboard-actions"] {
   margin: 0;
   padding: 0 0 14px;
@@ -347,7 +473,8 @@ body .wide-page.careeros-dashboard {
 
 .careeros-dashboard .callout[data-callout="dashboard-main"],
 .careeros-dashboard .callout[data-callout="dashboard-side"],
-.careeros-dashboard .callout[data-callout="dashboard-card"] {
+.careeros-dashboard .callout[data-callout="dashboard-card"],
+.careeros-dashboard .callout[data-callout="dashboard-section"] {
   margin: 0;
   padding: 0;
   border: 0;
@@ -378,10 +505,20 @@ body .wide-page.careeros-dashboard {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--dashboard-accent), transparent 94%);
 }
 
+.careeros-dashboard .callout[data-callout="dashboard-section"] {
+  margin: 0 0 16px;
+  padding: 14px 16px 15px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: var(--dashboard-radius);
+  background: var(--dashboard-panel);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--dashboard-accent), transparent 94%);
+}
+
 .careeros-dashboard :is(
   .callout[data-callout="dashboard-main"],
   .callout[data-callout="dashboard-side"],
-  .callout[data-callout="dashboard-card"]
+  .callout[data-callout="dashboard-card"],
+  .callout[data-callout="dashboard-section"]
 ) > .callout-title {
   padding: 0 0 7px;
   color: var(--dashboard-heading);
@@ -394,6 +531,7 @@ body .wide-page.careeros-dashboard {
   .callout[data-callout="dashboard-main"],
   .callout[data-callout="dashboard-side"],
   .callout[data-callout="dashboard-card"],
+  .callout[data-callout="dashboard-section"],
   .callout[data-callout="dashboard-progress"]
 ) > .callout-title .callout-title-inner > a.internal-link {
   all: unset;
@@ -415,6 +553,7 @@ body .wide-page.careeros-dashboard {
   .callout[data-callout="dashboard-main"],
   .callout[data-callout="dashboard-side"],
   .callout[data-callout="dashboard-card"],
+  .callout[data-callout="dashboard-section"],
   .callout[data-callout="dashboard-progress"]
 ) > .callout-title .callout-title-inner > a.internal-link:hover {
   color: var(--dashboard-accent) !important;
@@ -427,11 +566,16 @@ body .wide-page.careeros-dashboard {
   .callout[data-callout="dashboard-main"],
   .callout[data-callout="dashboard-side"],
   .callout[data-callout="dashboard-card"],
+  .callout[data-callout="dashboard-section"],
   .callout[data-callout="dashboard-progress"]
 ) > .callout-title .callout-title-inner > a.internal-link:focus-visible {
   color: var(--dashboard-accent) !important;
   outline: 0;
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--dashboard-accent), transparent 64%);
+}
+
+.careeros-dashboard .callout[data-callout-metadata*="step-01"] > .callout-title .callout-title-inner::before {
+  content: "01";
 }
 
 .careeros-dashboard .callout[data-callout-metadata*="step-02"] > .callout-title .callout-title-inner::before {
@@ -458,6 +602,7 @@ body .wide-page.careeros-dashboard {
   content: "07";
 }
 
+.careeros-dashboard .callout[data-callout-metadata*="step-01"] > .callout-title .callout-title-inner::before,
 .careeros-dashboard .callout[data-callout-metadata*="step-02"] > .callout-title .callout-title-inner::before,
 .careeros-dashboard .callout[data-callout-metadata*="step-03"] > .callout-title .callout-title-inner::before,
 .careeros-dashboard .callout[data-callout-metadata*="step-04"] > .callout-title .callout-title-inner::before,
@@ -475,7 +620,8 @@ body .wide-page.careeros-dashboard {
 .careeros-dashboard :is(
   .callout[data-callout="dashboard-main"],
   .callout[data-callout="dashboard-side"],
-  .callout[data-callout="dashboard-card"]
+  .callout[data-callout="dashboard-card"],
+  .callout[data-callout="dashboard-section"]
 ) .callout-icon {
   display: none;
 }
@@ -483,9 +629,49 @@ body .wide-page.careeros-dashboard {
 .careeros-dashboard :is(
   .callout[data-callout="dashboard-main"],
   .callout[data-callout="dashboard-side"],
-  .callout[data-callout="dashboard-card"]
+  .callout[data-callout="dashboard-card"],
+  .callout[data-callout="dashboard-section"]
 ) > .callout-content {
   font-size: 13px;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-section"] > .callout-content > p {
+  color: var(--dashboard-muted);
+  line-height: 1.6;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-section"] > .callout-content > p:last-child {
+  margin-bottom: 0;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-policy"] {
+  margin: 18px 0 16px;
+  padding: 12px 15px;
+  border: 1px solid color-mix(in srgb, var(--dashboard-link), transparent 64%);
+  border-radius: var(--dashboard-radius);
+  background: color-mix(in srgb, var(--dashboard-link), transparent 94%);
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-policy"] > .callout-title {
+  padding: 0 0 5px;
+  color: var(--dashboard-link);
+  font-size: 13px;
+  font-weight: 680;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-policy"] .callout-icon {
+  display: none;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-policy"] > .callout-content {
+  color: color-mix(in srgb, var(--text-normal), var(--dashboard-muted) 18%);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.careeros-dashboard .callout[data-callout="dashboard-policy"] :is(p, ol) {
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .careeros-dashboard :is(
@@ -634,7 +820,14 @@ body .wide-page.careeros-dashboard {
 }
 
 .careeros-dashboard .callout[data-callout="dashboard-progress"] {
+  box-sizing: border-box;
+  min-width: 0;
+  width: calc(100% - 40px) !important;
+  max-width: calc(100% - 40px) !important;
   margin: 18px 0 0;
+  margin-right: 20px !important;
+  margin-left: 20px !important;
+  overflow-x: auto;
   padding: 18px 20px 20px;
   border: 1px solid var(--dashboard-border);
   border-radius: var(--dashboard-radius);
@@ -662,8 +855,12 @@ body .wide-page.careeros-dashboard {
 }
 
 .careeros-dashboard .callout[data-callout="dashboard-progress"] .internal-embed {
+  box-sizing: border-box;
+  min-width: 0;
   width: 100% !important;
   max-width: 100% !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
   min-height: 230px;
   max-height: 280px;
   overflow: hidden;
@@ -682,8 +879,12 @@ body .wide-page.careeros-dashboard {
 
 .careeros-dashboard .callout[data-callout="dashboard-secondary"] {
   box-sizing: border-box;
-  width: calc(100% + 46px);
-  margin: 18px -24px 0 -22px !important;
+  min-width: 0;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 18px 0 0;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
   border: 1px solid var(--dashboard-border);
   border-radius: var(--dashboard-radius);
   background: var(--dashboard-panel);
@@ -697,6 +898,94 @@ body .wide-page.careeros-dashboard {
   font-size: 13px;
 }
 
+.careeros-dashboard.collection-home {
+  --careeros-dashboard-max-width: 1120px;
+}
+
+.careeros-dashboard.collection-home .markdown-preview-sizer,
+.careeros-dashboard.collection-home .cm-sizer {
+  padding-top: 22px;
+}
+
+.careeros-dashboard.collection-home :is(
+  .callout[data-callout="dashboard-routes"],
+  .callout[data-callout="dashboard-summary"],
+  .callout[data-callout="dashboard-section"],
+  .callout[data-callout="dashboard-policy"]
+) {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+.careeros-dashboard.collection-home .callout[data-callout="dashboard-section"] > .callout-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.careeros-dashboard.collection-home .bases-toolbar {
+  display: flex;
+}
+
+.careeros-dashboard.collection-home .callout[data-callout="dashboard-section"] .internal-embed[alt*=".base"] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  overflow-x: auto;
+}
+
+.careeros-dashboard.collection-home .callout[data-callout="dashboard-section"] .bases-view {
+  max-width: 100%;
+}
+
+.careeros-dashboard.collection-home .markdown-preview-sizer > p:last-child a.internal-link {
+  color: var(--dashboard-muted) !important;
+  font-family: var(--dashboard-mono);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.callout[data-callout="parent-nav"] {
+  display: inline-flex;
+  width: auto;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.callout[data-callout="parent-nav"] > .callout-title {
+  display: none;
+}
+
+.callout[data-callout="parent-nav"] > .callout-content > p {
+  margin: 0;
+}
+
+.callout[data-callout="parent-nav"] a.internal-link {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 64%);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-accent), transparent 94%);
+  color: var(--color-accent) !important;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 620;
+  text-decoration: none;
+}
+
+.callout[data-callout="parent-nav"] a.internal-link:hover {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent), transparent 89%);
+}
+
 @media (max-width: 900px) {
   .careeros-dashboard .markdown-preview-sizer,
   .careeros-dashboard .cm-sizer {
@@ -707,6 +996,14 @@ body .wide-page.careeros-dashboard {
   .careeros-dashboard .callout[data-callout="dashboard-side"] {
     padding: 13px 15px 14px;
     border: 1px solid var(--dashboard-border);
+  }
+
+  .careeros-dashboard .callout[data-callout="dashboard-routes"] > .callout-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .careeros-dashboard .callout[data-callout="dashboard-routes"][data-callout-metadata*="compact"] > .callout-content {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .careeros-dashboard div[data-callout="multi-column"][data-callout-metadata*="careeros-top"].callout {
@@ -739,6 +1036,14 @@ body .wide-page.careeros-dashboard {
 }
 
 @media (max-width: 560px) {
+  .careeros-dashboard .callout[data-callout="dashboard-routes"] > .callout-content {
+    grid-template-columns: 1fr;
+  }
+
+  .careeros-dashboard .callout[data-callout="dashboard-routes"][data-callout-metadata*="compact"] > .callout-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .careeros-dashboard .callout[data-callout="dashboard-actions"] > .callout-content,
   .careeros-dashboard .callout[data-callout="dashboard-actions"] p {
     align-items: stretch;

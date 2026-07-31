@@ -14,6 +14,14 @@ _Avoid_: Job, JD
 完整职位页后原地升级为 `jd-snapshot` 或 `page-reverified`。
 _Avoid_: Job Lead, Email
 
+**Active Job**:
+仍需要补全、判断、准备申请或跟进的 Job Posting。
+_Avoid_: Record, Snapshot, Brief
+
+**Archived Job**:
+已经明确不再需要当前行动的 Job Posting；归档不等于投递、拒绝或关闭 Application。
+_Avoid_: Deleted Job, Applied Job
+
 **Needs Review View**:
 对信息不完整、页面不可读或需要人工判断的 Job Posting 进行过滤后形成的视图，
 不是独立业务实体，也不拥有第二份职位记录。
@@ -65,7 +73,7 @@ _Avoid_: Matching Rule, Skill Ontology
 **Source Experience**:
 某次 Assessment 或 Resume 实际引用的 Experience Library 笔记。它用于回看来源和
 版本失效判断，不是逐句事实证明，也不要求用户维护原子 Claim。
-_Avoid_: Evidence ID, Claim Audit
+_Avoid_: Evidence Database, Matching Rule
 
 **Resume Draft**:
 Agent 根据具体 JD 对相关 Project Experience 进行选择、理解、改写和组合后形成的
@@ -92,8 +100,3 @@ _Avoid_: Job Posting, Draft
 **Application Pack**:
 为一次 Application 准备的职位定制简历、Cover Letter 和相关附件集合。
 _Avoid_: Master CV, Template
-
-## Legacy terms
-
-`Career Evidence`、`Evidence ID` 和 `Claim Audit` 只描述旧版已冻结申请。它们不属于
-新 Experience Library 工作流，不应继续用于新建经历或申请材料。

@@ -1,105 +1,125 @@
 ---
 name: careeros-prepare-application
-description: Prepare a source-bounded Match Assessment, English tailored resume, conditional cover letter, and Application Note from CareerOS narrative Experience Library records. Use when the user asks to assess a saved job, tailor a resume, write a cover letter, or prepare an application pack.
+description: Prepare or update a source-bounded Match Assessment, English tailored resume, conditional cover letter, and Application Note by directly reading and editing CareerOS Markdown. Use when assessing a saved job, tailoring a resume, preparing an application pack, reviewing stale materials, or recording a user-exported Obsidian PDF.
 ---
 
 # CareerOS 准备申请
 
-## 目标
+直接读取完整 JD 和 Experience Library，并直接维护 Markdown 申请材料。不要生成 JSON
+中间文件，不要调用写入或 PDF 脚本。
 
-从一个已有完整 JD 的 Job Posting 生成可回溯申请包。直接阅读完整 Experience
-Library 笔记，在一次语义分析中完成“JD 要求 → 相关经历 → Resume”组合。不要先给
-JD 和经历分别打标签，不要生成不透明总分或逐句 Claim Audit。
+## 开始前
+
+1. 读取仓库 `AGENTS.md`。
+2. 读取 [申请记录契约](references/application-contract.md)。
+3. 读取 [事实保护策略](references/writing-policy.md)。
+4. 生成 Resume 时读取 [LapisCV 结构](references/lapiscv-template.md)。
+5. 从用户当前 Job Note 或明确 Job 引用开始，并读取已有 Assessment、Application 和 Resume。
 
 ## 硬门槛
 
-1. 从用户当前 Job Note 或明确 Job 引用开始。
-2. 若 `evidence_level: alert-only`、缺 `jd_snapshot` 或缺 `jd_hash`，立即停止并建议先调用 `$careeros-ingest`。
-3. 投递前只读重新验证精确职位页。JD 有变化时先更新 Snapshot；旧 Assessment 与 Resume 必须 stale。
-4. 只把 `experiences/` 中 `source_status: user-asserted | documented` 的记录作为事实源。不要使用“来源与待确认”中的未确认陈述。
-5. 不添加、放大或推断数字、范围、头衔、人员规模、预算、所有权、因果、结果、语言能力、工作许可或出差意愿。
-6. 不自动投递、发送邮件、点击 Apply 或提交表单。
+- `alert-only`、Job Note 缺 `JD Snapshot` 章节或缺 `jd_hash`：停止，建议先使用 `$careeros-ingest`。
+- 投递前只读重新检查精确职位页。页面发生变化时先在同一 Job Note 保留旧抓取并写入
+  当前 Snapshot；现有材料标记 stale。
+- 只使用 `source_status: user-asserted | documented` 的 Experience Library 记录作为事实源。
+- 不添加或放大数字、范围、头衔、所有权、因果、结果、语言能力、工作许可或出差意愿。
+- 不自动投递、发送邮件、点击 Apply 或提交表单。
+- 不把 `ready` 写成 `applied`；只有用户明确说明实际提交后才能记录 `applied`。
 
-## 流程
+## 1. 读取事实源
 
-### 1. 读取事实源
+- Job Posting 和完整 JD Snapshot；
+- `profile/preferences.md`；
+- `experiences/employment/`、`experiences/projects/`、`experiences/background/`；
+- `resumes/master/`，仅作保留措辞的补充来源；
+- 已存在的 job-specific Assessment、Application、Resume 和 Cover Letter。
 
-- Job Posting 与其完整 JD Snapshot。
-- `profile/preferences.md`。
-- `experiences/employment/`、`experiences/projects/` 和 `experiences/background/`。
-- `resumes/master/` 只作为保留原始措辞的补充来源，不原地修改。
-- 已存在的 job-specific resume。若存在，先记录 SHA-256，只提出最小文本补丁。
+先浏览完整经历目录，再深入读取语义相关笔记。`experience_tags` 只能帮助浏览，不能限制
+Agent 的来源范围。
 
-先浏览完整经历目录，再深入读取语义相关笔记。`experience_tags` 只作人工浏览提示，
-不得限制 Agent 只读取标签命中的经历。
+如果目标文件已存在：
 
-### 2. 一次完成匹配判断
+1. 完整读取当前文件；
+2. 记录当前 SHA-256；
+3. 仅在文件仍与所读版本一致时做最小修改；
+4. 不以重新生成整份文件覆盖人工修改。
 
-在同一次分析中：
+## 2. 一次完成匹配判断
 
-- 分解硬要求、职责、加分项和机会条件。
-- 直接映射到一个或多个 Experience Library 笔记路径。
-- 对每项给 `match | partial | gap | unknown` 和可核查理由。
-- 分别判断 `qualification_fit` 与 `opportunity_fit`，再给 `apply | review | skip`。
+- 分解硬要求、职责、加分项和机会条件；
+- 直接映射到一个或多个 Experience Library 路径；
+- 对每项给出 `match | partial | gap | unknown` 和可核查理由；
+- 分别判断 `qualification_fit` 与 `opportunity_fit`；
+- 给出 `apply | review | skip` 建议，不生成不透明总分。
 
-按 `references/application-contract.md` 写 Assessment JSON，通过 Schema 后执行：
+直接写入并回读当前 Application Pack 内的
+`applications/<application-id>/match-assessment.md`。同时最小更新 Job 的
+`assessment_ref`、fit 和 recommendation 属性。
 
-```bash
-uv run careeros write-assessment --input runtime/<run-id>/assessment.json
+## 3. 生成申请材料
+
+- 默认生成英文 Resume。
+- 保留 Master Resume 与 Experience Library，不原地修改。
+- 使用 LapisCV Serif Obsidian 结构。
+- Resume frontmatter 必须包含：
+
+```yaml
+cssclasses:
+  - lapis-cv
+  - careeros-resume
 ```
 
-回读 `match-assessment.md`，确认 `jd_hash`、`experience_revision` 与 Job 当前值一致。
-
-### 3. 生成申请材料
-
-- 默认生成英文 resume。
-- 保留 Master Resume 与 Experience Library 原文，不原地修改。
-- 香港申请默认英文；中文措辞另行生成，但共享 Experience Library。
-- Resume 正文必须使用 `references/lapiscv-template.md` 中的 LapisCV Serif
-  Obsidian 结构：可移植的联系人符号、普通文本二级标题，以及用
-  `<div alt="entry-title">` 将职位/项目名称与日期并排。不要退化成只有普通
-  Markdown 标题的简历。
-- 保留 `cssclasses: [lapis-cv, careeros-resume]`；该 frontmatter 由写入脚本生成，
-  不要把它写进 `resume_markdown`。
+- `source_experiences` 只列本次材料实际使用的经历笔记。
+- 对每个量化事实逐项回看来源；来源不存在时删除或列为待用户确认。
 - Cover Letter：
-  - `auto`：仅当 JD 明确要求时生成；
+  - `auto`：仅在 JD 明确要求时生成；
   - `yes`：用户明确要求时生成；
   - `no`：不生成。
-- 在 `source_experiences` 中列出本次 Resume 实际使用的 Experience Library 笔记。
-- 对每个量化事实逐项回看来源笔记；来源中没有的数字必须删除或列为待用户确认。
-- 已存在 resume 时，提供读前 SHA-256；脚本只在哈希未变化时允许最小更新。
 
-按 Schema 写 ApplicationPack JSON并执行：
+直接创建或最小更新：
 
-```bash
-uv run careeros write-application-pack --input runtime/<run-id>/application-pack.json
+```text
+applications/<application-id>/
+├── application.md
+├── match-assessment.md
+├── resume-en.md
+└── optional cover-letter-en.md
 ```
 
-### 4. 验证
+写完后逐个回读并核对 Job、JD hash、来源引用和状态。
 
-- 回读 Application、Resume、可选 Cover Letter 和 Match Assessment。
-- 确认 Application 与 Resume 的 `source_experiences` 都能打开且与实际使用一致。
-- 执行 `uv run careeros validate`。
-- 确认 Job `decision_status` 未被 Application `status` 改写。
-- 用户手动在 Obsidian 导出 PDF。视觉和 ATS 文本层检查通过后，用
-  `schemas/freeze-application.schema.json` 生成输入并执行：
+## 4. 使用 Obsidian 原生导出 PDF
 
-```bash
-uv run careeros freeze-application --input runtime/<run-id>/freeze-application.json
-```
+CareerOS 不导出 PDF。
 
-- 该命令把最终 Markdown/PDF 路径及 SHA-256 写回 Application，并将状态设为
-  `ready`。它不会写入 `applied`，Skill 也不得伪称已提交。
+1. 用户在 Obsidian 打开 `resume-en.md`。
+2. 使用 Obsidian 的“文件 → 导出为 PDF”，或命令面板中的“导出为 PDF”。
+3. 使用当前 vault 的 A4、纵向和 LapisCV 打印样式。
+4. 用户检查分页、字体、链接、文本层和 ATS 可读性。
+
+只有用户明确表示已导出并要求记录时：
+
+1. 检查指定 PDF 确实存在且位于当前 Application 的 `exports/`；
+2. 计算当前 Resume Markdown 和 PDF 的 SHA-256；
+3. 最小更新 `application.md` 的 frozen 路径、hash、时间和 `status: ready`；
+4. 回读 Application 和 PDF 路径。
+
+导出失败或尚未人工检查时保持 `status: preparing`。
+
+## 完成门
+
+- Job 具有完整 JD Snapshot，且 Assessment/Resume 引用当前 `jd_hash`。
+- Assessment 的匹配项引用真实存在的 Experience Library 笔记。
+- Resume 和 Application 的 `source_experiences` 与实际使用一致。
+- 没有使用 `pending-confirmation` 记录或未确认事实。
+- Job `decision_status` 未被 Application `status` 改写。
+- 所有修改文件已回读。
+- 没有执行投递、邮件或表单动作。
 
 ## 写作标准
 
-- Resume 优先对应 JD 的直接证据，使用清楚、具体、ATS 可读的措辞。
-- 允许重排和压缩已确认事实；不允许美化成更高范围、更强因果或未经证明的影响。
-- Cover Letter 必须解释为何该岗位与现有经历相符，不复述整份简历，不虚构公司动机。
-- 未知项明确写入 Risks and unknowns，不用合理猜测填空。
-
-## 参考
-
-- JSON 契约与轻量来源引用：`references/application-contract.md`
-- Resume 与 Cover Letter 事实保护：`references/writing-policy.md`
-- LapisCV Serif Obsidian 正文结构：`references/lapiscv-template.md`
+- 优先使用与 JD 直接相关的已确认事实。
+- 允许重排、忠实压缩和语义等价的术语对齐。
+- 不允许扩大职责、范围、因果或影响。
+- Cover Letter 解释匹配关系，不复述整份 Resume，不虚构公司动机。
+- 未知项写入 Risks and unknowns，不合理猜测。

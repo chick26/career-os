@@ -1,34 +1,117 @@
-# Application data contract
+# Application Markdown contract
 
-The authoritative schemas are:
+直接维护 Markdown；不要生成平行 JSON 或依赖业务写入 CLI。
 
-- `schemas/assessment.schema.json`
-- `schemas/application-pack.schema.json`
-- `schemas/freeze-application.schema.json`
+## 页面导航
 
-An Assessment requirement contains the JD text, direct Experience Library note paths,
-`match | partial | gap | unknown`, and a short rationale. `match` and `partial` require at
-least one `experience_refs` entry. `gap` and `unknown` may use an empty list.
+- `application.md` 在 frontmatter 后只放一个 `parent-nav`，返回
+  `[[applications/Applications|← 返回申请首页]]`。
+- `match-assessment.md` 返回同目录的 `application.md`。
+- Resume 与 Cover Letter 不插入路由、callout 或页面工具条，避免污染原生 PDF。
 
-`source_experiences` lists the Experience Library notes actually used for the resume. The
-writer rejects missing records, records outside `experiences/`, unsupported note types, and
-records whose whole-note `source_status` is `pending-confirmation`. This is a provenance
-boundary, not a per-sentence truth checker; the Skill must enforce the writing policy.
+## Match Assessment
 
-When updating an existing tailored resume, read its SHA-256 and pass it as `expected_existing_resume_sha256`. A hash mismatch is a concurrent/manual-edit conflict and must stop the write.
-
-The writer creates:
+路径：
 
 ```text
-applications/<application-id>/
-├── application.md
-├── resume-en.md
-└── optional cover-letter-en.md
+applications/<application-id>/match-assessment.md
 ```
 
-It never writes a PDF. Obsidian exports remain local and are frozen separately with
-`careeros freeze-application`. Freezing records Markdown/PDF hashes and moves the
-Application to `ready`; it does not prove that an employer received the application.
+Frontmatter：
 
-Legacy application folders may still contain `claim-audit.md`. Keep them readable for
-historical verification, but do not create Claim Audit files for new application packs.
+```yaml
+---
+type: match-assessment
+job: "[[jobs/todo/<job-note>]]"
+job_id: <job-id>
+jd_hash: <current JD hash>
+qualification_fit: strong | moderate | weak | unknown
+opportunity_fit: strong | moderate | weak | unknown
+recommendation: apply | review | skip
+stale: false
+generated_at: <ISO 8601 with timezone>
+tags:
+  - career-os/assessment
+---
+```
+
+正文至少包含 Conclusion、逐项 `JD requirement → Experience Library`、Risks and
+unknowns。`match` 和 `partial` 必须引用至少一个真实经历路径；`gap` 和 `unknown`
+可以为空。
+
+## Tailored Resume
+
+路径：
+
+```text
+applications/<application-id>/resume-en.md
+```
+
+Frontmatter：
+
+```yaml
+---
+type: tailored-resume
+application_id: <application-id>
+job: "[[jobs/todo/<job-note>]]"
+jd_hash: <current JD hash>
+source_experiences:
+  - "[[experiences/...]]"
+stale: false
+generated_at: <ISO 8601 with timezone>
+cssclasses:
+  - lapis-cv
+  - careeros-resume
+tags:
+  - career-os/resume
+---
+```
+
+`source_experiences` 只列实际使用的 Experience Library 笔记。整条
+`source_status: pending-confirmation` 的记录不得用于 Resume。准备或复核材料时重新读取
+这些来源；不维护需要代码生成的合成 revision。
+
+## Application
+
+路径：
+
+```text
+applications/<application-id>/application.md
+```
+
+Frontmatter 至少保存：
+
+- `type: application`
+- `application_id`
+- `status`
+- `job`
+- `company`
+- `role`
+- `created_at`
+- `resume`
+- optional `cover_letter`
+- `source_experiences`
+- frozen Markdown/PDF 路径和 hash（只有用户完成原生导出并要求记录时）
+
+`status: preparing` 表示材料仍在生成或人工检查。`status: ready` 表示本地材料已经由用户
+检查并记录。它不证明投递。`applied` 只能来自用户的明确实际提交说明。
+
+## Existing files
+
+修改前完整读取文件。若文件在读取后被人工修改，停止并重新读取；不要以重新生成覆盖。
+优先做局部补丁。
+
+## Native PDF export
+
+Obsidian 桌面端负责 PDF 导出。CareerOS 只在用户明确要求后记录：
+
+```yaml
+frozen_at: <ISO 8601 with timezone>
+frozen_resume_markdown: "[[applications/.../resume-en]]"
+frozen_resume_markdown_sha256: <hash>
+frozen_resume_pdf: applications/<application-id>/exports/<file>.pdf
+frozen_resume_pdf_sha256: <hash>
+```
+
+PDF 必须位于当前 Application 的 `exports/`，并由用户检查版式和文本层后再设置
+`status: ready`。

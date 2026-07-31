@@ -1,6 +1,10 @@
 [
+  "obsidian-minimal-settings",
+  "notebook-navigator",
+  "dataview",
+  "bases-chart-views",
   "obsidian-meta-bind-plugin",
-  "obsidian-shellcommands",
-  "note-toolbar",
-  "templater-obsidian"
+  "obsidian-style-settings",
+  "templater-obsidian",
+  "realclaudian"
 ]

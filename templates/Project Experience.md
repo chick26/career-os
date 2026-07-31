@@ -15,6 +15,9 @@ tags:
   - career-os/experience
 ---
 
+> [!parent-nav]
+> [[experiences/Experiences|← 返回经历首页]]
+
 # <% tp.file.title %>
 
 > 维护一份事实源即可。正文可以主要使用中文；英文只记录规范名称、专有术语和已经确认的表达。

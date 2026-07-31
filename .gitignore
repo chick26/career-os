@@ -3,7 +3,7 @@
 .env.*
 !.env.example
 
-# Gmail/API credentials and local runtime state
+# Credentials and local runtime state
 credentials.json
 token.json
 *.token.json
@@ -11,28 +11,59 @@ secrets/
 runtime/
 .runtime/
 *.log
+.claudian/
 
-# Local scratch and generated caches
+# Local scratch, caches and rebuildable projections
 work/
 __pycache__/
 .pytest_cache/
 .venv/
 node_modules/
-.claudian/
-
-# Rebuildable local projections
 *.db
 *.sqlite
 *.sqlite3
 
-# Personal vault data: public starter code/config must not publish user records
-applications/
+# Personal records stay local. Keep only the public collection homes and Bases.
+applications/*
+!applications/Applications.md
+!applications/Applications.base
+
+companies/*
+!companies/Companies.md
+!companies/Companies.base
+
+experiences/*
+!experiences/Experiences.md
+!experiences/Experiences.base
+!experiences/employment/
+experiences/employment/*
+!experiences/employment/.gitkeep
+!experiences/projects/
+experiences/projects/*
+!experiences/projects/.gitkeep
+!experiences/background/
+experiences/background/*
+!experiences/background/.gitkeep
+
+jobs/*
+!jobs/Jobs.md
+!jobs/Jobs.base
+!jobs/todo/
+jobs/todo/*
+!jobs/todo/.gitkeep
+!jobs/archive/
+jobs/archive/*
+!jobs/archive/.gitkeep
+
+profile/*
+!profile/README.md
+resumes/*
+!resumes/master/
+resumes/master/*
+!resumes/master/README.md
+
+# Legacy local data may remain after upgrading, but is not part of the starter.
 assessments/
-companies/
-experiences/
-jobs/
-profile/
-resumes/
 watches/
 
 # Generated application exports
@@ -43,26 +74,28 @@ watches/
 .obsidian/workspace-mobile.json
 .obsidian/cache/
 
-# Keep only the four plugin configurations required by the starter UI.
+# Track only shareable plugin settings; plugin binaries are installed by Obsidian.
 .obsidian/plugins/*
+!.obsidian/plugins/dataview/
+.obsidian/plugins/dataview/*
+!.obsidian/plugins/dataview/data.json
+!.obsidian/plugins/notebook-navigator/
+.obsidian/plugins/notebook-navigator/*
+!.obsidian/plugins/notebook-navigator/data.json
 !.obsidian/plugins/obsidian-meta-bind-plugin/
 .obsidian/plugins/obsidian-meta-bind-plugin/*
 !.obsidian/plugins/obsidian-meta-bind-plugin/data.json
-!.obsidian/plugins/obsidian-shellcommands/
-.obsidian/plugins/obsidian-shellcommands/*
-!.obsidian/plugins/obsidian-shellcommands/data.json
-!.obsidian/plugins/note-toolbar/
-.obsidian/plugins/note-toolbar/*
-!.obsidian/plugins/note-toolbar/data.json
+!.obsidian/plugins/obsidian-minimal-settings/
+.obsidian/plugins/obsidian-minimal-settings/*
+!.obsidian/plugins/obsidian-minimal-settings/data.json
 !.obsidian/plugins/templater-obsidian/
 .obsidian/plugins/templater-obsidian/*
 !.obsidian/plugins/templater-obsidian/data.json
 .obsidian/themes/
 
-# Large optional font bundle; the resume stylesheet has system-font fallbacks.
-.obsidian/snippets/lapiscv-fonts.css
+# Optional LapisCV font bundles are large; the stylesheet has system-font fallbacks.
+.obsidian/snippets/lapiscv-fonts*.css
 
-# Legacy/private design artifacts not required by the public starter.
-bases/Career Charts.base
-bases/Evidence.base
+# Private or obsolete design artifacts
+bases/
 design-qa.md

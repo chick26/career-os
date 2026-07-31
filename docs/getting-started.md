@@ -7,91 +7,88 @@ tags:
 
 # 安装与首次使用
 
-## 1. 准备环境
+CareerOS Public 是一个可直接作为 Obsidian Vault 打开的 Starter。它不需要 Python、
+Node.js、数据库或初始化脚本；业务记录由 Codex 直接维护为 Markdown。
 
-需要：
-
-- macOS；
-- Python 3.11 或更高版本；
-- `uv`；
-- Obsidian（启用内置 Bases）；
-- 已登录的 Codex CLI。
-
-Python 内核只有 `pydantic` 和 `PyYAML` 两个运行时依赖。Obsidian 社区插件只需：
-
-1. Meta Bind；
-2. Shell Commands；
-3. Note Toolbar；
-4. Templater。
-
-Obsidian 不会因为仓库包含插件清单就自动安装插件。请在“设置 → 社区插件”中逐一安装并
-启用；仓库已提供对应的最小配置。
-
-## 2. 安装与初始化
+## 1. 打开 Vault
 
 ```bash
 git clone https://github.com/chick26/career-os.git
 cd career-os
-uv sync
-uv run careeros init
-uv run careeros validate
 ```
 
-`careeros init` 会创建私有数据目录，并在缺失时生成：
+在 Obsidian 桌面端选择 “Open folder as vault”，打开仓库根目录，并启用内置 Bases。
+仓库不会提交插件二进制或机器本地 workspace，首次打开时需要自行安装社区插件。
 
-- `profile/preferences.md`；
-- `experiences/projects/README.md`；
-- `resumes/master/README.md`。
+完整工作台建议启用：
 
-命令不会覆盖已有文件，可以安全重复运行。
+1. Dataview 与 Bases Chart Views：列表、计数和图表；
+2. Meta Bind 与 RealClaudian：从 Home 打开仓库内 Agent 对话；
+3. Templater：从 Home 创建 Project Experience。
 
-## 3. 打开工作台
+Minimal、Minimal Theme Settings、Style Settings 和 Notebook Navigator 只影响外观与侧栏，
+不改变业务事实。
 
-1. 在 Obsidian 中选择“Open folder as vault”，打开仓库根目录。
-2. 确认内置 Bases 和四个社区插件均已启用。
-3. 打开 `Home.md`。
-4. 先填写 `profile/preferences.md`，再用“新增项目经历”补充 Experience Library。
+## 2. 启用样式
 
-如果按钮没有动作，先在 Obsidian 命令面板中确认以下命令存在：
+在 “Settings → Appearance → CSS snippets” 启用：
 
-- `CareerOS：收录职位`；
-- `CareerOS：准备当前 Job 申请`；
-- `CareerOS：同步 Gmail 职位提醒`。
+- `careeros-dashboard`
+- `careeros-lapis-cv`
 
-## 4. 做一次脱敏烟雾测试
+Resume 样式自带系统字体 fallback。若需要 LapisCV 的完整字体与图标，可从
+[LapisCV Release](https://github.com/BingyanStudio/LapisCV/releases/latest) 下载对应字体
+snippet，放入 `.obsidian/snippets/` 后手动启用。大型字体文件默认被 Git 忽略。
 
-仓库提供一个不含真实邮箱、Cookie 或个人履历的示例：
+## 3. 初始化个人资料
 
-```bash
-uv run careeros write-job --input examples/linkedin-alert-only.json
-uv run careeros validate
+公开仓库只提交领域首页、Bases、空目录和说明，不包含任何真实职位、公司、经历、申请、
+邮箱内容或简历。可以直接让 Codex 完成首次初始化：
+
+```text
+请阅读 AGENTS.md、CONTEXT.md 和 docs/getting-started.md，
+帮我初始化 CareerOS 的求职偏好、Master Resume 入口和第一条 Project Experience。
+所有个人资料只保存在本地，不要修改公开 Starter 的结构文件。
 ```
 
-命令成功后，回读 `jobs/records/` 下生成的 Job Note。它应为 `alert-only`，不能直接生成
-申请材料。测试完成后可在 Obsidian 中手动删除这条示例记录。
+至少先维护：
 
-## 5. 收录真实职位
+- `profile/preferences.md`：目标地点、职位方向和公司关注；
+- `resumes/master/`：未经职位定制的原始简历；
+- `experiences/`：任职、项目和背景事实。
 
-在 `Home.md` 点击“收录职位”，输入公开 `http/https` 职位链接。CareerOS 会：
+## 4. 收录第一个职位
 
-1. 清除常见追踪参数；
-2. 读取公开页面；
-3. 保存 Job Posting；
-4. 取得完整 JD 时保存不可变 Snapshot；
-5. 页面受阻时保留 `alert-only` 或进入待复核，不伪造 JD。
+在 Home 点击“打开 Codex 收录职位”，或在当前仓库中直接告诉 Codex：
 
-准备申请前必须确认 Job Note 已有 `jd_snapshot` 与 `jd_hash`。
-
-## 6. Gmail 周同步
-
-先在 Gmail 建立专用标签 `CareerOS/JobAlerts`，再按
-[[automations/gmail-job-ingestion]] 做一次人工验收。邮箱连接默认只读，且自动化不会
-发送邮件、点击 Apply 或提交表单。
-
-## 7. 日常校验
-
-```bash
-uv run careeros validate
+```text
+使用 $careeros-ingest 收录这个职位：<公开职位 URL>
 ```
 
-每次自动化完成后，仍要回读实际生成的 Job 与 Weekly Brief，不能只依赖命令返回成功。
+Agent 会根据页面实际状态选择直接读取、`curl` 或本地浏览器，并在写入前搜索明确职位
+ID、canonical URL 和来源引用。无法取得完整 JD 时必须保持 `alert-only`；这类职位不能
+生成最终 Resume、Cover Letter 或面试材料。
+
+完成后应回读 `jobs/todo/` 或 `jobs/archive/` 中的实际 Job Note，而不是只相信工具返回。
+
+## 5. 配置 Gmail 周同步
+
+1. 在 Gmail 建立专用标签 `CareerOS/JobAlerts`；
+2. 为 Codex 连接 Gmail，并保持邮箱访问只读；
+3. 按 [[docs/gmail-weekly-automation]] 完整手动运行一次；
+4. 回读本轮 Job 与 Weekly Brief；
+5. 只有手动验证通过后，才自行创建或启用 Scheduled Task。
+
+共享仓库不包含 OAuth token、Cookie、完整邮箱导出或任何邮箱验证状态。
+
+## 6. 准备申请与导出 PDF
+
+只有 Job Note 已保存完整 `JD Snapshot` 和 `jd_hash` 时，才要求 Codex：
+
+```text
+使用 $careeros-prepare-application 为当前职位准备申请。
+```
+
+检查 Match Assessment 和 Resume 后，在 Obsidian 桌面端执行原生“导出为 PDF”。CareerOS
+不包含 PDF 导出脚本。`ready` 只表示本地材料已由用户检查；`applied` 只能由用户在实际
+投递后明确写入。
