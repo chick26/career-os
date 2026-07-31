@@ -8,6 +8,8 @@
   `[[applications/Applications|← 返回申请首页]]`。
 - `match-assessment.md` 返回同目录的 `application.md`。
 - Resume 与 Cover Letter 不插入路由、callout 或页面工具条，避免污染原生 PDF。
+- 新建或修改 Application Pack 后，在 Obsidian 实际点击 Application 的 `parent-nav`，并从
+  Match Assessment 点击回 Application；不要只检查 Markdown 文本。
 
 ## Match Assessment
 
@@ -22,7 +24,7 @@ Frontmatter：
 ```yaml
 ---
 type: match-assessment
-job: "[[jobs/todo/<job-note>]]"
+job: "[[<current Job Note path>]]"
 job_id: <job-id>
 jd_hash: <current JD hash>
 qualification_fit: strong | moderate | weak | unknown
@@ -53,7 +55,7 @@ Frontmatter：
 ---
 type: tailored-resume
 application_id: <application-id>
-job: "[[jobs/todo/<job-note>]]"
+job: "[[<current Job Note path>]]"
 jd_hash: <current JD hash>
 source_experiences:
   - "[[experiences/...]]"

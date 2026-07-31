@@ -43,7 +43,7 @@ source_refs: []
 external_job_id:
 discovered_at: <ISO 8601 with timezone>
 last_seen_at: <ISO 8601 with timezone>
-canonical_url: <public http/https URL>
+canonical_url: <sanitized public http/https URL>
 jd_hash:
 assessment_ref:
 qualification_fit: unknown
@@ -63,7 +63,7 @@ tags:
 - 明确平台职位 ID：`<source-platform>-<external-job-id>`。
 - 没有明确职位 ID：使用 canonical URL 的稳定短哈希。
 - Gmail 每项来源写入 `source_refs`：`gmail:<message-id>:<item-index>`。
-- 标题变化不改变已有 `job_id` 或文件路径。
+- 标题变化不改变已有 `job_id` 或文件路径。`canonical_url` 不保存带个人追踪参数的链接。
 
 只把完全相同的 ID、URL 或 source ref 当成确定重复。语义相似项保留独立记录，并用
 Wikilink 写入 `possible_duplicate_of`。
@@ -83,6 +83,9 @@ Wikilink 写入 `possible_duplicate_of`。
 
 不要添加页面工具条或第二组导航，也不要复制固定占位正文。只写来源明确支持的事实和
 当前应执行的下一步。
+
+新建或修改 Job Note 后，在 Obsidian 实际点击 `parent-nav` 返回 `jobs/Jobs`；不要只检查
+Markdown 中的链接文本。
 
 ## JD Snapshot
 

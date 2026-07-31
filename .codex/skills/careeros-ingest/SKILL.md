@@ -1,6 +1,6 @@
 ---
 name: careeros-ingest
-description: Safely ingest or update jobs from manual URLs, Gmail job alerts, company watches, or location preferences by reading sources and directly maintaining CareerOS Markdown. Use for collecting a job, running the weekly Gmail sync, upgrading alert-only records with full JD snapshots, or reviewing ingestion failures.
+description: Safely create or minimally update a CareerOS Job Note in jobs/todo or jobs/archive from manual URLs, Gmail alerts, company watches, or location preferences. Use for a single job, a bounded Gmail weekly sync, a full-JD upgrade of an alert-only record, or an unresolved ingestion result.
 ---
 
 # CareerOS 收录职位
@@ -13,8 +13,9 @@ description: Safely ingest or update jobs from manual URLs, Gmail job alerts, co
 1. 读取仓库 `AGENTS.md`。
 2. 读取 [记录契约](references/data-contract.md)。
 3. 涉及 Gmail 或网页时读取 [来源策略](references/source-policy.md)。
-4. 读取 `jobs/todo/`、`jobs/archive/` 中的相关 Job、Company、`profile/preferences.md`
-   和本周 Brief；不要假设空状态。
+4. 读取 `jobs/todo/`、`jobs/archive/` 中的相关 Job、`companies/` 中的相关 Company Note；
+   存在时再读取 `profile/preferences.md` 和当前 `jobs/archive/YYYY-Www.md` Brief。不要假设
+   空状态。
 
 ## 不可协商边界
 
@@ -22,7 +23,8 @@ description: Safely ingest or update jobs from manual URLs, Gmail job alerts, co
 - 邮件摘要只证明收到线索。没有完整页面证据时保持 `evidence_level: alert-only`。
 - 不推断薪资、签证、远程政策、发布日期或当前招聘状态。
 - 低置信度相似项只记录 `possible_duplicate_of`，不要自动合并。
-- 无法建立最低职位身份时写入 Weekly Brief 的明确失败项，不要静默丢弃或创建伪 Job。
+- 无法建立最低职位身份时写入 `jobs/archive/YYYY-Www.md` 的明确失败项，不要静默丢弃或
+  创建伪 Job。
 - 每次写入前读取目标文件；每次写入后回读实际文件。
 
 ## 手动 URL
@@ -77,5 +79,6 @@ label:CareerOS/JobAlerts newer_than:8d -in:spam -in:trash
 - `alert-only` 没有伪造 JD。
 - 完整 JD 存在于同一 Job Note 的 `JD Snapshot` 章节，并有 `jd_hash` 和抓取时间。
 - 页面内容变化时，旧抓取内容和 hash 仍在同一 Job Note 的历史段落中可追溯。
-- 所有修改文件已回读，内部链接可以解析。
+- 所有修改文件已回读；每个新增或修改的 Job Note 都已在 Obsidian 实际点击 `parent-nav`
+  返回 `jobs/Jobs`，而不只检查 Markdown 文本。
 - Weekly Brief 区分新增、升级、未变化、可能重复和 unresolved。

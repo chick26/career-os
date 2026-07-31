@@ -1,6 +1,6 @@
 ---
 name: careeros-prepare-application
-description: Prepare or update a source-bounded Match Assessment, English tailored resume, conditional cover letter, and Application Note by directly reading and editing CareerOS Markdown. Use when assessing a saved job, tailoring a resume, preparing an application pack, reviewing stale materials, or recording a user-exported Obsidian PDF.
+description: Prepare or update a source-bounded CareerOS Application Pack under applications/ from a Job Note with a full JD Snapshot and the local Experience Library. Use for assessments, tailored English resumes, conditional cover letters, stale-material review, or user-exported Obsidian PDFs.
 ---
 
 # CareerOS 准备申请
@@ -114,6 +114,8 @@ CareerOS 不导出 PDF。
 - 没有使用 `pending-confirmation` 记录或未确认事实。
 - Job `decision_status` 未被 Application `status` 改写。
 - 所有修改文件已回读。
+- 新增或修改 Application/Assessment 后，已在 Obsidian 实际点击各自的父级导航；Resume 与
+  Cover Letter 仍不插入导航。
 - 没有执行投递、邮件或表单动作。
 
 ## 写作标准

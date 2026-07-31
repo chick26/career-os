@@ -1,6 +1,6 @@
 interface:
   display_name: "CareerOS 准备申请"
-  short_description: "Compose application materials from narrative experiences"
+  short_description: "Create source-bounded application packs"
   default_prompt: "Use $careeros-prepare-application to prepare a source-bounded application pack."
 policy:
   allow_implicit_invocation: true
