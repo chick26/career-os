@@ -52,3 +52,11 @@ resumes/                     通用母版放 master/，试排副本放 drafts/
 - 想筛选职位或申请时，把两个 `.base` 文件复制到求职目录，在 Obsidian 启用内置的「数据库（Bases）」并打开。两个表可独立使用。[原生表格](extras/obsidian/)
 - 想先看成品，可以阅读同一个虚构校园项目的经历、职位、匹配判断和简历。[四份合成示例](extras/examples/)
 - 想让助手编排个人看板或调整 CSS，可以另装 Obsidian 官方 Skills（原 `kepano/obsidian-skills`）。主题与样式由你选择。[Obsidian Skills](https://github.com/obsidianmd/obsidian-skills)
+
+## 开发与测试
+
+CareerOS 在这个 Git 仓库维护三个 Skills、原生表格和合成示例。Resume Atelier 的插件源码、构建和发布在独立仓库维护。[Resume Atelier 源码](https://github.com/chick26/resume-atelier)
+
+如果全局 Skills 通过软链指向本仓的主工作树，可在独立 Git 工作树开发，并让测试会话按候选工作树中的 SKILL.md 执行。验证通过后再合入主工作树，日常使用便能读到新版本。
+
+改动 Skills 时，在空目录用合成经历和职位描述走一次收录、去重和定制流程。涉及 Obsidian 的链接、表格或排版时，再到专用测试库验证；插件改动也先装到测试库。日常求职在自己的主库进行，那里保存真实经历、正式母版和申请记录。
