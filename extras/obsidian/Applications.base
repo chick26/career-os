@@ -1,0 +1,26 @@
+filters:
+  and:
+    - 'type == "application"'
+formulas:
+  岗位: 'file.asLink(if(role, role, file.basename))'
+properties:
+  company:
+    displayName: 公司
+  status:
+    displayName: 申请状态
+  resume:
+    displayName: 定制简历
+  file.mtime:
+    displayName: 更新日期
+views:
+  - type: table
+    name: 申请记录
+    order:
+      - formula.岗位
+      - company
+      - status
+      - resume
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

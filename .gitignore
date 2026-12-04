@@ -1,101 +1,16 @@
 .DS_Store
-.env
-.env.*
+Thumbs.db
+.env*
 !.env.example
-
-# Credentials and local runtime state
 credentials.json
 token.json
 *.token.json
 secrets/
-runtime/
-.runtime/
+.tmp/
+tmp/
 *.log
-.claudian/
-
-# Local scratch, caches and rebuildable projections
-work/
+.cache/
 __pycache__/
 .pytest_cache/
 .venv/
 node_modules/
-*.db
-*.sqlite
-*.sqlite3
-
-# Personal records stay local. Keep only the public collection homes and Bases.
-applications/*
-!applications/Applications.md
-!applications/Applications.base
-
-companies/*
-!companies/Companies.md
-!companies/Companies.base
-
-experiences/*
-!experiences/Experiences.md
-!experiences/Experiences.base
-!experiences/employment/
-experiences/employment/*
-!experiences/employment/.gitkeep
-!experiences/projects/
-experiences/projects/*
-!experiences/projects/.gitkeep
-!experiences/background/
-experiences/background/*
-!experiences/background/.gitkeep
-
-jobs/*
-!jobs/Jobs.md
-!jobs/Jobs.base
-!jobs/todo/
-jobs/todo/*
-!jobs/todo/.gitkeep
-!jobs/archive/
-jobs/archive/*
-!jobs/archive/.gitkeep
-
-profile/*
-!profile/README.md
-resumes/*
-!resumes/master/
-resumes/master/*
-!resumes/master/README.md
-
-# Legacy local data may remain after upgrading, but is not part of the starter.
-assessments/
-watches/
-
-# Generated application exports
-**/exports/
-
-# Obsidian machine-local UI state
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
-.obsidian/cache/
-
-# Track only shareable plugin settings; plugin binaries are installed by Obsidian.
-.obsidian/plugins/*
-!.obsidian/plugins/dataview/
-.obsidian/plugins/dataview/*
-!.obsidian/plugins/dataview/data.json
-!.obsidian/plugins/notebook-navigator/
-.obsidian/plugins/notebook-navigator/*
-!.obsidian/plugins/notebook-navigator/data.json
-!.obsidian/plugins/obsidian-meta-bind-plugin/
-.obsidian/plugins/obsidian-meta-bind-plugin/*
-!.obsidian/plugins/obsidian-meta-bind-plugin/data.json
-!.obsidian/plugins/obsidian-minimal-settings/
-.obsidian/plugins/obsidian-minimal-settings/*
-!.obsidian/plugins/obsidian-minimal-settings/data.json
-!.obsidian/plugins/templater-obsidian/
-.obsidian/plugins/templater-obsidian/*
-!.obsidian/plugins/templater-obsidian/data.json
-.obsidian/themes/
-
-# Optional LapisCV font bundles are large; the stylesheet has system-font fallbacks.
-.obsidian/snippets/lapiscv-fonts*.css
-
-# Private or obsolete design artifacts
-bases/
-design-qa.md

@@ -1,0 +1,76 @@
+filters:
+  and:
+    - 'type == "job-posting"'
+formulas:
+  职位: 'file.asLink(if(title, title, file.basename))'
+  状态: 'if(status, status, decision_status)'
+  证据: 'if(evidence, evidence, evidence_level)'
+  已归档: 'formula.状态 == "skipped" || formula.状态 == "expired" || file.path.startsWith("jobs/archive/") || file.path.contains("/jobs/archive/")'
+properties:
+  company:
+    displayName: 公司
+  location:
+    displayName: 地点
+  file.mtime:
+    displayName: 更新日期
+views:
+  - type: table
+    name: 待处理
+    filters:
+      and:
+        - '!formula.已归档 && (formula.状态 == "active" || formula.状态 == "review") && formula.证据 != "alert-only"'
+    order:
+      - formula.职位
+      - company
+      - location
+      - formula.状态
+      - formula.证据
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: 候选
+    filters:
+      and:
+        - '!formula.已归档 && formula.状态 == "shortlisted"'
+    order:
+      - formula.职位
+      - company
+      - location
+      - formula.状态
+      - formula.证据
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: 待补 JD
+    filters:
+      and:
+        - '!formula.已归档 && formula.证据 == "alert-only"'
+    order:
+      - formula.职位
+      - company
+      - location
+      - formula.状态
+      - formula.证据
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: 已归档
+    filters:
+      and:
+        - 'formula.已归档'
+    order:
+      - formula.职位
+      - company
+      - location
+      - formula.状态
+      - formula.证据
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
