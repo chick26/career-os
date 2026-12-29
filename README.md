@@ -48,9 +48,11 @@ npx skills add chick26/career-os --skill '*' --agent claude-code -g -y
 
 纯文本编辑器也能跑完整个流程。如果你平时用 Obsidian，打开同一个文件夹并启用内置核心插件「数据库 / Bases」，点开 `CareerOS.md` 就能用三张表：
 
-- **经历**（`Experiences.base`）：双击改组织和时间，点标题编辑正文，从「关联简历」列反查用过这段经历的岗位；记录多时可切「快速浏览」。
+- **经历**（`Experiences.base`）：双击改组织和时间，点标题编辑正文。「关联简历」列能打开引用这段经历的通用草稿和岗位定制稿，分别显示文件名和岗位名。记录多时可切「快速浏览」。
 - **职位**（`Jobs.base`）：按待处理、候选、待补 JD、已归档分组。只有几行提醒的职位会等你补全正文再定制简历。
 - **申请**（`Applications.base`）：修改投递进度，直接点开对应的定制简历。
+
+已有通用草稿时，可以说「只把这份草稿和用到的经历关联起来，保留正文和母版」。只要 `resumes/drafts/` 下的 `type: resume-draft` 草稿用 `sources` 链接经历，就能从经历表找到它，无需创建职位或申请。
 
 需要图中右侧的排版预览和 PDF 导出时，在社区插件安装 [Resume Atelier](https://community.obsidian.md/plugins/resume-atelier)：打开定制稿选主题、检查分页（略超一页可用「收紧至一页」），再用 Obsidian 原生对话框导出 PDF。
 

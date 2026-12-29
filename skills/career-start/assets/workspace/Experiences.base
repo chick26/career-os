@@ -14,9 +14,12 @@ formulas:
     if(note.kind == "background" || note.type == "background-profile", "个人背景", "其他")))
   关联简历: >-
     file.backlinks.map(value.asFile())
-    .filter(value.path.startsWith(formula.求职目录 + "applications/") &&
-    value.ext == "md" && value.properties.type == "tailored-resume")
-    .map(value.asLink(if(value.properties.job.isType("link") && value.properties.job.asFile() &&
+    .filter(value.ext == "md" && (
+    (value.path.startsWith(formula.求职目录 + "resumes/drafts/") && value.properties.type == "resume-draft") ||
+    (value.path.startsWith(formula.求职目录 + "applications/") && value.properties.type == "tailored-resume")))
+    .unique()
+    .map(value.asLink(if(value.properties.type == "tailored-resume" &&
+    value.properties.job.isType("link") && value.properties.job.asFile() &&
     value.properties.job.asFile().properties.title, value.properties.job.asFile().properties.title, value.basename)))
 properties:
   note.organization:

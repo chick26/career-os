@@ -44,6 +44,7 @@
 在测试库根和 `Career/` 分别打开三张表，核对中文列名和目录范围。用虚构样例检查以下行为。
 
 - `Experiences.base` 能双击编辑「工作坊报名表」的组织和时间，点「关联简历」里的「产品测试实习生」能打开 `app-demo-qa-01/resume-zh.md`。「快速浏览」不显示关联列。
+- 用 `resumes/drafts/` 下的 `type: resume-draft` 草稿通过 `sources` 引用同一经历。核对文件名和岗位名能分别打开草稿与定制稿，重复引用只显示一次，母版、跨目录的同名稿和申请卡片均不混入。
 - `Applications.base` 只显示样例 `app-demo-qa-01/application.md` 这一条申请。核对 `preparing` 可编辑，简历链接能打开同一份稿件。
 - `Jobs.base` 的四个视图按状态和证据分组，缺少正文标记的活跃职位只进「待补 JD」。
 
