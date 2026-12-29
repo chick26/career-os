@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "career-os",
-      "description": "CareerOS skill suite: optional onboarding guide (career-start) plus experience library, job ingestion, and tailored resume preparation.",
+      "description": "Start CareerOS in a folder or existing vault with a local Markdown home and built-in Obsidian Bases templates. Record experiences, save jobs and tailor resumes.",
       "source": "./",
       "strict": false,
       "skills": [
