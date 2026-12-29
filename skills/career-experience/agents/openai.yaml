@@ -1,6 +1,6 @@
 interface:
   display_name: "整理经历"
-  short_description: "从口述、旧简历或日常笔记沉淀可复用的个人经历与求职偏好"
-  default_prompt: "使用 $career-experience 帮我整理这段经历或更新求职偏好。"
+  short_description: "把口述、旧简历或日常笔记整理成个人经历与求职偏好"
+  default_prompt: "帮我把这段经历记下来，或者更新一下求职偏好。"
 policy:
   allow_implicit_invocation: true

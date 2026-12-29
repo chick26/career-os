@@ -1,6 +1,6 @@
 interface:
   display_name: "收录职位"
-  short_description: "收录职位链接或粘贴的 JD，精确去重并保存完整 JD 快照"
-  default_prompt: "使用 $career-ingest 收录这个职位链接或补全完整职位描述。"
+  short_description: "收录职位链接或贴过来的 JD，去重并保存完整职位描述"
+  default_prompt: "帮我收下这个职位链接或下面贴的 JD。"
 policy:
   allow_implicit_invocation: true

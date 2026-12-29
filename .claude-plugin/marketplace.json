@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "career-os",
+  "owner": {
+    "name": "Chick Lee"
+  },
+  "metadata": {
+    "description": "Portable Agent Skills for managing personal career experiences, job descriptions, and tailored resumes in local Markdown.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "career-os",
+      "description": "CareerOS skill suite: optional onboarding guide (career-start) plus experience library, job ingestion, and tailored resume preparation.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/career-start",
+        "./skills/career-experience",
+        "./skills/career-ingest",
+        "./skills/career-tailor"
+      ]
+    }
+  ]
+}

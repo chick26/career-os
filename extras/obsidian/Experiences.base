@@ -1,0 +1,55 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.path.startsWith(formula.求职目录 + "experiences/")'
+    - '!file.path.startsWith(formula.求职目录 + "experiences/sources/")'
+    - 'file.path != formula.求职目录 + "experiences/preferences.md"'
+    - '["experience", "project-experience", "employment-record", "background-profile"].contains(note.type)'
+formulas:
+  求职目录: 'if(this.file.folder == "/" || !this.file.folder, "", this.file.folder + "/")'
+  经历: 'file.asLink(if(note.title, note.title, file.basename))'
+  类别: >-
+    if(note.kind == "project" || note.type == "project-experience", "项目",
+    if(note.kind == "role" || note.type == "employment-record", "工作经历",
+    if(note.kind == "background" || note.type == "background-profile", "个人背景", "其他")))
+  关联简历: >-
+    file.backlinks.map(value.asFile())
+    .filter(value.path.startsWith(formula.求职目录 + "applications/") &&
+    value.ext == "md" && value.properties.type == "tailored-resume")
+    .map(value.asLink(if(value.properties.job.isType("link") && value.properties.job.asFile() &&
+    value.properties.job.asFile().properties.title, value.properties.job.asFile().properties.title, value.basename)))
+properties:
+  note.organization:
+    displayName: 组织
+  note.period:
+    displayName: 时间
+  note.sources:
+    displayName: 原始材料
+  file.mtime:
+    displayName: 更新日期
+views:
+  - type: table
+    name: 全部经历
+    order:
+      - formula.经历
+      - formula.类别
+      - note.organization
+      - note.period
+      - formula.关联简历
+      - note.sources
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: 快速浏览
+    order:
+      - formula.经历
+      - formula.类别
+      - note.organization
+      - note.period
+      - note.sources
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

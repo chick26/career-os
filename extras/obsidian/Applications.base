@@ -1,14 +1,17 @@
 filters:
   and:
-    - 'type == "application"'
+    - 'file.ext == "md"'
+    - 'file.path.startsWith(formula.求职目录 + "applications/")'
+    - 'note.type == "application"'
 formulas:
-  岗位: 'file.asLink(if(role, role, file.basename))'
+  求职目录: 'if(this.file.folder == "/" || !this.file.folder, "", this.file.folder + "/")'
+  岗位: 'file.asLink(if(note.role, note.role, file.basename))'
 properties:
-  company:
+  note.company:
     displayName: 公司
-  status:
+  note.status:
     displayName: 申请状态
-  resume:
+  note.resume:
     displayName: 定制简历
   file.mtime:
     displayName: 更新日期
@@ -17,9 +20,9 @@ views:
     name: 申请记录
     order:
       - formula.岗位
-      - company
-      - status
-      - resume
+      - note.company
+      - note.status
+      - note.resume
       - file.mtime
     sort:
       - property: file.mtime

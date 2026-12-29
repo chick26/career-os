@@ -1,62 +1,111 @@
 # CareerOS
 
-用三个 Skills 整理求职材料：记下自己做过的事，收藏职位，对照职位描述（JD）准备申请。把它们装进常用的 AI 助手，在一个空文件夹或现有 Obsidian 笔记库的 `Career/` 子目录里工作即可。个人材料存在你选择的目录。需要排版时，再使用独立插件 Resume Atelier。
+一套装进 AI 助手的求职 Skills：整理经历、收藏职位、对照 JD 改简历。所有记录都是本地 Markdown，不绑定特定笔记软件。
 
-## 两步上手
+## 安装
 
-**1. 安装三个 Skills。** 下载本套件，把 `skills/` 下的三个 `career-*` 文件夹连同里面的文件一起装进助手。以 macOS 或 Linux 上的 Codex 为例，在解压后的套件目录运行下面一组命令。
-
-全局安装，在任意项目都能用：
+推荐用命令行直接装，不用 clone 整个仓库：
 
 ```sh
-mkdir -p ~/.agents/skills
-cp -R skills/career-* ~/.agents/skills/
+# 跨助手全局安装（支持 Codex / Claude Code / Cursor / Antigravity / Windsurf 等）
+npx skills add chick26/career-os --all -g
 ```
 
-只在一个项目使用时，把下例路径换成你的工作目录：
+如果你用 Claude Code，也可以通过插件安装：
 
 ```sh
+/plugin marketplace add chick26/career-os
+/plugin install career-os@career-os
+```
+
+<details>
+<summary>手动复制、单项目安装或从老版本升级</summary>
+
+没有 Node.js 时，下载本仓后把 `skills/career-*` 复制到助手的 Skills 目录即可：
+
+```sh
+# 全局（Codex / Antigravity / Cursor）
+mkdir -p ~/.agents/skills
+cp -R skills/career-* ~/.agents/skills/
+
+# 单项目
 project="/path/to/your/project"
 mkdir -p "$project/.agents/skills"
 cp -R skills/career-* "$project/.agents/skills/"
 ```
 
-Antigravity 和 Cursor 也支持项目内的 `.agents/skills/`。Claude Code 使用 `~/.claude/skills/` 或项目内的 `.claude/skills/`。在助手里打开存放个人材料的目录，告诉它“求职材料都放这里”或“放在当前笔记库的 Career/”。也可以把这个选择记进项目的 AGENTS.md。[Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [Antigravity](https://antigravity.google/docs/skills) · [Cursor](https://cursor.com/docs/context/skills)
+- Claude Code 手动路径：`~/.claude/skills/` 或 `<项目>/.claude/skills/`；Codex 旧路径：`~/.codex/skills/`。
+- 老版本升级：重跑一次 `npx skills add chick26/career-os --all -g` 或重新复制即可；此前用软链逐个挂接的，按需补一条 `career-start` 软链就行（不补也不影响原有三个 Skill）。
 
-**2. 想排版时再安装 Resume Atelier。** 在 Obsidian 桌面端的「设置 → 第三方插件」安装并启用它。打开简历草稿，选择主题、检查分页，再用 Obsidian 原生对话框导出 PDF。[Resume Atelier 社区插件](https://community.obsidian.md/plugins/resume-atelier)
+</details>
 
-## 从手上已有的材料开始
+装完如果助手开着，新开一个对话即可生效。
 
-| 你手上有什么 | 可以直接这样说 |
-| --- | --- |
-| 一段课程项目或实习经历 | “我给学院活动做过报名工具，负责表单和测试。帮我把自己做的部分记下来。” `career-experience` 会询问缺少的细节，整理成一篇经历。 |
-| 一份旧简历 | “保留这份原稿，列出可以拆成哪些经历。我们先整理最近的一段。” `career-experience` 会保留来源，方便以后核对。 |
-| 一个职位链接或一段 JD | “帮我收下这个岗位，完整描述贴在下面。” `career-ingest` 保存职位。有完整 JD 和个人经历后，再说“哪些要求我符合？帮我准备一份中文简历草稿”，交给 `career-tailor`。 |
+## 怎么开始
 
-## 你的材料放在哪里
+装好后，**用 AI 助手打开你平时记笔记的文件夹，或新建一个空文件夹**（不用在 CareerOS 源码仓里写个人资料）。如果目录里已有日常笔记，助手写入前会先确认，把求职资料统一放进一个子目录（默认 `Career/`），不会散在根目录。
 
-下面是使用一段时间后的样子。第一次只会创建用到的目录。在已有笔记库里，这四项都可以放进同一个 `Career/`。经历笔记的名字由你决定，职位和申请目录由助手创建。
+不知道从哪句开始，直接发：
+
+> 我刚装好 CareerOS，带我开始。
+
+手头已经有材料，也可以直接说：
+
+- **有段经历，还没简历**：“我给学院活动做过报名工具，负责表单和测试，帮我记下来。”
+- **有份旧简历**：“别改这份原稿，列一下能拆成哪几段经历，我们先整理最近一段。”
+- **有职位链接或 JD**：“帮我收下这个岗位，描述贴在下面。”
+- **还在考虑**时可以问“这个岗位值得投吗？”助手会在对话里说明匹配点和缺口，等你决定准备申请再建稿。
+- **有经历也有 JD，准备投**：“对照这个职位看看匹配度，帮我出一份中文简历草稿。”
+
+> Obsidian 排版、表格视图和 Gmail 同步都是按需使用的，现在不配也能跑完整个流程。能否读 Gmail 看当前助手会话本身有没有连邮箱工具；连不上时，直接把链接或 JD 贴进对话就行。
+
+<details>
+<summary>发了“带我开始”但助手没按 CareerOS 规则来？</summary>
+
+- Codex 可直接点名：`$career-start 带我开始`。
+- 其他助手可以说：`请先读名为 career-start 的 Skill，带我开始使用 CareerOS`。
+- 如果提示找不到，检查安装目录里放的是不是 `career-*` 子文件夹本身（里面直接有 `SKILL.md`），而不是多套了一层 `skills/`，放好后重开一个对话。
+
+</details>
+
+## 这 4 个 Skill 都需要装吗？
+
+新手直接 `--all` 全装最省事；熟悉后也可以按需单装（`npx skills add chick26/career-os --skill <名称> -g`）：
+
+| Skill | 说明 | 能否单独用 |
+| --- | --- | --- |
+| `career-experience` | 把口述、项目、旧简历整理成经历库和求职偏好 | 可以，单独攒经历素材 |
+| `career-ingest` | 收职位链接或贴过来的 JD，去重并保存完整描述 | 可以，单独管职位库 |
+| `career-tailor` | 对照 JD 和经历库做匹配判断、改中英文简历 | 配合已有经历和完整 JD 使用 |
+| `career-start`（可选） | 刚装好不知道怎么开口，或隔一阵回来想接着做时用 | 可选，熟悉后不装也不影响上面三个 |
+
+## 排版与导出 PDF（可选）
+
+简历用标准 Markdown 写，需要调版式或导出 PDF 时，在 Obsidian 社区插件安装 [Resume Atelier](https://community.obsidian.md/plugins/resume-atelier)：选主题、检查分页（略超一页可用「收紧至一页」），再用 Obsidian 原生对话框导出 PDF。
+
+## 文件夹长什么样
+
+只在用到时才建对应目录，在现有笔记库里会整体放在 `Career/`（或你指定的路径）下：
 
 ```text
-experiences/                 自己做过的事，如 校园活动报名工具.md
-  sources/                   旧简历、证明材料等原稿
-  preferences.md             提到目标岗位、地区等偏好时创建
-jobs/                        一份职位一篇笔记，附已取得的 JD
-  archive/                   已归档职位和收录简报
-applications/app-<职位ID>/   该职位的匹配判断、定制简历与申请记录
+experiences/                 经历笔记（旧简历等原稿放 sources/，偏好放 preferences.md）
+jobs/                        职位笔记与完整 JD（归档和周报放 archive/）
+applications/app-<职位ID>/   该岗位的匹配判断、定制简历、申请卡片和 exports/
 resumes/                     通用母版放 master/，试排副本放 drafts/
 ```
 
-## 可选增强
+## 其他可选配件
 
-- 想筛选职位或申请时，把两个 `.base` 文件复制到求职目录，在 Obsidian 启用内置的「数据库（Bases）」并打开。两个表可独立使用。[原生表格](extras/obsidian/)
-- 想先看成品，可以阅读同一个虚构校园项目的经历、职位、匹配判断和简历。[四份合成示例](extras/examples/)
-- 想让助手编排个人看板或调整 CSS，可以另装 Obsidian 官方 Skills（原 `kepano/obsidian-skills`）。主题与样式由你选择。[Obsidian Skills](https://github.com/obsidianmd/obsidian-skills)
+- 使用 **Obsidian 原生表格**时，开启内置「数据库（Bases）」，把 [extras/obsidian/](extras/obsidian/) 里的三个 `.base` 直接复制到求职目录，与 `experiences/`、`jobs/`、`applications/` 同级。库根、`Career/` 和 `2-Areas/Career/` 都可以。
+  - [Experiences.base](extras/obsidian/Experiences.base) 里可以双击修改组织和时间，点经历名编辑正文，点「关联简历」里的岗位名打开对应简历。大库可切到「快速浏览」隐藏关联列。
+  - [Jobs.base](extras/obsidian/Jobs.base) 可查看待处理、候选、待补 JD 和已归档的职位。
+  - [Applications.base](extras/obsidian/Applications.base) 可直接修改申请状态、打开定制简历。
+
+  手动改完经历后，可以问助手“哪些还没投的简历需要跟着改？”助手会先列出差异，等你选定后再改稿。
+
+- **合成示例**：想先看产出长什么样，可以直接翻 [extras/examples/](extras/examples/)。
+- **自定义 Obsidian 看板或 CSS**：主题和样式完全交给个人，如果想让助手帮你搭看板或调 CSS，可另装官方 [Obsidian Skills](https://github.com/obsidianmd/obsidian-skills)。
 
 ## 开发与测试
 
-CareerOS 在这个 Git 仓库维护三个 Skills、原生表格和合成示例。Resume Atelier 的插件源码、构建和发布在独立仓库维护。[Resume Atelier 源码](https://github.com/chick26/resume-atelier)
-
-如果全局 Skills 通过软链指向本仓的主工作树，可在独立 Git 工作树开发，并让测试会话按候选工作树中的 SKILL.md 执行。验证通过后再合入主工作树，日常使用便能读到新版本。
-
-改动 Skills 时，在空目录用合成经历和职位描述走一次收录、去重和定制流程。涉及 Obsidian 的链接、表格或排版时，再到专用测试库验证；插件改动也先装到测试库。日常求职在自己的主库进行，那里保存真实经历、正式母版和申请记录。
+本仓维护 Skills、Claude 插件市场清单、原生表格和示例；排版插件在独立仓库 [resume-atelier](https://github.com/chick26/resume-atelier) 维护。改动 Skills 时先在独立 Git 工作树和空目录里走一遍经历录入、职位去重和定制简历，确认没问题再合入主工作树。

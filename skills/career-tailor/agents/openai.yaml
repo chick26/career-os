@@ -1,6 +1,6 @@
 interface:
-  display_name: "匹配评估与定制简历"
-  short_description: "对照完整 JD 与经历库做匹配判断，生成适配 Resume Atelier 的定制简历"
-  default_prompt: "使用 $career-tailor 评估这个职位的匹配度，并为我准备定制简历草稿。"
+  display_name: "评估与改简历"
+  short_description: "对照职位要求和个人经历做匹配评估，生成可排版的定制简历"
+  default_prompt: "对照这个职位帮我看看匹配度，出一份简历草稿。"
 policy:
   allow_implicit_invocation: true

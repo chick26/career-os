@@ -1,0 +1,6 @@
+interface:
+  display_name: "开始使用 CareerOS"
+  short_description: "不确定从哪开始时，看看目录和进度，从第一份材料起步"
+  default_prompt: "我刚装好 CareerOS，带我开始。"
+policy:
+  allow_implicit_invocation: true

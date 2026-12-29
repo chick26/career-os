@@ -1,15 +1,19 @@
 filters:
   and:
-    - 'type == "job-posting"'
+    - 'file.ext == "md"'
+    - 'file.path.startsWith(formula.求职目录 + "jobs/")'
+    - 'note.type == "job-posting"'
 formulas:
-  职位: 'file.asLink(if(title, title, file.basename))'
-  状态: 'if(status, status, decision_status)'
-  证据: 'if(evidence, evidence, evidence_level)'
-  已归档: 'formula.状态 == "skipped" || formula.状态 == "expired" || file.path.startsWith("jobs/archive/") || file.path.contains("/jobs/archive/")'
+  求职目录: 'if(this.file.folder == "/" || !this.file.folder, "", this.file.folder + "/")'
+  职位: 'file.asLink(if(note.title, note.title, file.basename))'
+  状态: 'if(note.status, note.status, note.decision_status)'
+  证据: 'if(note.evidence, note.evidence, note.evidence_level)'
+  正文已标记: '["full-jd", "jd-snapshot", "verified"].contains(formula.证据)'
+  已归档: 'formula.状态 == "skipped" || formula.状态 == "expired" || file.path.startsWith(formula.求职目录 + "jobs/archive/")'
 properties:
-  company:
+  note.company:
     displayName: 公司
-  location:
+  note.location:
     displayName: 地点
   file.mtime:
     displayName: 更新日期
@@ -18,11 +22,11 @@ views:
     name: 待处理
     filters:
       and:
-        - '!formula.已归档 && (formula.状态 == "active" || formula.状态 == "review") && formula.证据 != "alert-only"'
+        - '!formula.已归档 && (formula.状态 == "active" || formula.状态 == "review") && formula.正文已标记'
     order:
       - formula.职位
-      - company
-      - location
+      - note.company
+      - note.location
       - formula.状态
       - formula.证据
       - file.mtime
@@ -36,8 +40,8 @@ views:
         - '!formula.已归档 && formula.状态 == "shortlisted"'
     order:
       - formula.职位
-      - company
-      - location
+      - note.company
+      - note.location
       - formula.状态
       - formula.证据
       - file.mtime
@@ -48,11 +52,11 @@ views:
     name: 待补 JD
     filters:
       and:
-        - '!formula.已归档 && formula.证据 == "alert-only"'
+        - '!formula.已归档 && !formula.正文已标记'
     order:
       - formula.职位
-      - company
-      - location
+      - note.company
+      - note.location
       - formula.状态
       - formula.证据
       - file.mtime
@@ -66,8 +70,8 @@ views:
         - 'formula.已归档'
     order:
       - formula.职位
-      - company
-      - location
+      - note.company
+      - note.location
       - formula.状态
       - formula.证据
       - file.mtime
